@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <meta name="turbo-cache-control" content="no-preview">
-    <title>@yield('title', __('ui.dashboard')) · BinInk</title>
+    <title>@yield('title', __('ui.dashboard')) · Lajurin</title>
     <link rel="preload" href="{{ asset('fonts/ibm-plex-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('binink.css') }}">
     <link rel="icon" href="{{ asset('binink-mark.svg') }}" type="image/svg+xml">
@@ -20,7 +20,7 @@
             <button type="button" class="nav-toggle icon-button" data-nav-toggle aria-controls="main-nav" aria-expanded="false" aria-label="{{ __('ui.navigation') }}">
                 <x-binink-icon name="menu" />
             </button>
-            <a class="brand mobile-brand" href="{{ route('dashboard') }}"><img src="{{ asset('binink-mark.svg') }}" width="29" height="29" alt=""> BinInk</a>
+            <a class="brand mobile-brand" href="{{ route('dashboard') }}"><x-binink-brand :size="29" /></a>
             <form action="{{ route('items.index') }}" method="get" role="search" class="global-search">
                 <label class="sr-only" for="warehouse-search">{{ __('ui.search') }}</label>
                 <button type="submit" class="search-button icon-button" aria-label="{{ __('ui.search') }}"><x-binink-icon name="search" /></button>
@@ -35,7 +35,7 @@
             </div>
         </header>
         <aside class="sidebar" id="main-nav">
-            <a class="brand sidebar-brand" href="{{ route('dashboard') }}"><img src="{{ asset('binink-mark.svg') }}" width="37" height="37" alt=""> BinInk</a>
+            <a class="brand sidebar-brand" href="{{ route('dashboard') }}"><x-binink-brand :size="37" /></a>
             <nav aria-label="{{ __('ui.navigation') }}">
                 <div class="nav-group">
                     @include('binink.nav-link', ['route' => 'dashboard', 'label' => 'ui.dashboard', 'icon' => 'dashboard'])

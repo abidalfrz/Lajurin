@@ -1,4 +1,4 @@
-# BinInk
+# Lajurin
 
 **Program Studi:** Teknik Informatika  
 **Mata Kuliah:** Pemrograman Berbasis Kerangka Kerja  
@@ -14,7 +14,7 @@
 
 ## Deskripsi
 
-BinInk merupakan aplikasi manajemen inventaris untuk satu gudang berbasis Laravel 13. Aplikasi ini mengelola master barang dan kategori, mencatat mutasi stok masuk/keluar secara transaksional, melakukan pembatalan (reversal) mutasi, mendukung pencatatan serta persetujuan stok opname, serta menyediakan kartu stok dan laporan yang dapat diekspor ke CSV. Bahasa awal antarmuka adalah Inggris, dengan pemilih bahasa **EN / ID** pada halaman masuk dan halaman internal.
+Lajurin merupakan aplikasi manajemen inventaris untuk satu gudang berbasis Laravel 13. Aplikasi ini mengelola master barang dan kategori, mencatat mutasi stok masuk/keluar secara transaksional, melakukan pembatalan (reversal) mutasi, mendukung pencatatan serta persetujuan stok opname, serta menyediakan kartu stok dan laporan yang dapat diekspor ke CSV. Bahasa awal antarmuka adalah Inggris, dengan pemilih bahasa **EN / ID** pada halaman masuk dan halaman internal.
 
 ## Fitur dan hak akses
 
@@ -139,7 +139,7 @@ sudo service mysql status
 sudo mysql
 ```
 
-Di prompt `mysql>`, buat database dan pengguna khusus BinInk (ganti `GANTI_PASSWORD_INI` dengan kata sandi pilihan Anda):
+Di prompt `mysql>`, buat database dan pengguna khusus Lajurin (ganti `GANTI_PASSWORD_INI` dengan kata sandi pilihan Anda):
 
 ```sql
 CREATE DATABASE binink
@@ -289,11 +289,11 @@ Suite integrasi membaca variabel `BININK_MYSQL_TEST_HOST`, `BININK_MYSQL_TEST_PO
 
 **Halaman masuk**
 
-![Halaman masuk BinInk dengan pemilih bahasa EN dan ID](screenshots/01-login.png)
+![Halaman masuk Lajurin dengan pemilih bahasa EN dan ID](screenshots/01-login.png)
 
 **Dashboard gudang**
 
-![Dashboard BinInk dengan ringkasan SKU, grafik mutasi 7 hari, kesehatan stok, dan daftar perhatian](screenshots/02-dashboard.png)
+![Dashboard Lajurin dengan ringkasan SKU, grafik mutasi 7 hari, kesehatan stok, dan daftar perhatian](screenshots/02-dashboard.png)
 
 **Daftar barang**
 
@@ -305,7 +305,7 @@ Suite integrasi membaca variabel `BININK_MYSQL_TEST_HOST`, `BININK_MYSQL_TEST_PO
 
 **Detail barang dan kartu stok**
 
-![Detail SKU ATK-001 beserta foto barang dan riwayat kartu stok](screenshots/05-detail-barang-kartu-stok.png)
+![Detail SKU ATK-001 beserta foto barang, KPI berikon, level stok terhadap minimum, dan riwayat kartu stok](screenshots/05-detail-barang-kartu-stok.png)
 
 **Form tambah barang**
 
@@ -317,7 +317,7 @@ Suite integrasi membaca variabel `BININK_MYSQL_TEST_HOST`, `BININK_MYSQL_TEST_PO
 
 **Mutasi stok**
 
-![Formulir pencatatan mutasi stok masuk atau keluar dan riwayat mutasi terbaru](screenshots/08-mutasi-stok.png)
+![Halaman mutasi stok dua kolom dengan toggle masuk/keluar, pratinjau dampak saldo langsung, dan riwayat mutasi terbaru](screenshots/08-mutasi-stok.png)
 
 **Detail mutasi dan reversal**
 
@@ -341,5 +341,5 @@ Suite integrasi membaca variabel `BININK_MYSQL_TEST_HOST`, `BININK_MYSQL_TEST_PO
 
 **Dashboard pada layar ponsel**
 
-![Tampilan responsif dashboard BinInk pada viewport ponsel](screenshots/14-dashboard-ponsel.png)
+![Tampilan responsif dashboard Lajurin pada viewport ponsel](screenshots/14-dashboard-ponsel.png)
 

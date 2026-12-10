@@ -4,7 +4,7 @@
 @section('content')
     <section class="login-main">
         <header class="login-bar">
-            <span class="brand"><img src="{{ asset('binink-mark.svg') }}" width="39" height="39" alt=""> BinInk</span>
+            <span class="brand"><x-binink-brand :size="39" /></span>
             @include('binink.locale')
         </header>
         <div class="login-body">

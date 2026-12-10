@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
+    <meta name="turbo-cache-control" content="no-preview">
     <title>@yield('title', __('ui.dashboard')) · BinInk</title>
     <link rel="preload" href="{{ asset('fonts/ibm-plex-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('binink.css') }}">
     <link rel="icon" href="{{ asset('binink-mark.svg') }}" type="image/svg+xml">
+    <script src="{{ asset('vendor/turbo.es2017-umd.js') }}" defer></script>
     <script src="{{ asset('binink.js') }}" defer></script>
 </head>
 <body>

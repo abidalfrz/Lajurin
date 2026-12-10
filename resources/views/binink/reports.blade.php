@@ -4,7 +4,7 @@
 @section('content')
     <div class="heading">
         <h1>{{ __('ui.reports') }}</h1>
-        @if ($rows !== null)<a href="{{ route('reports.csv', ['tab' => $tab] + $filters) }}" class="button secondary">{{ __('ui.download') }}</a>@endif
+        @if ($rows !== null)<a href="{{ route('reports.csv', ['tab' => $tab] + $filters) }}" class="button secondary" data-turbo="false">{{ __('ui.download') }}</a>@endif
     </div>
     <nav class="tabs" aria-label="{{ __('ui.reports') }}">
         @foreach (['balances', 'movements', 'ledger'] as $report)

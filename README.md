@@ -129,7 +129,7 @@ Perintah `cp -n` tidak menimpa `.env` yang sudah ada. File `.env` menyimpan konf
 
 ### 2. Siapkan MySQL
 
-#### Opsi A — MySQL di Ubuntu WSL
+#### Opsi A (MySQL di Ubuntu WSL)
 
 ```bash
 sudo apt update
@@ -156,7 +156,7 @@ Uji koneksi dari terminal Ubuntu:
 mysql -h 127.0.0.1 -P 3306 -u binink -p binink -e "SELECT DATABASE(), VERSION();"
 ```
 
-#### Opsi B — Database XAMPP di Windows
+#### Opsi B (Database XAMPP di Windows)
 
 Nyalakan layanan **MySQL** di XAMPP, lalu buat database `binink` dan pengguna khusus di phpMyAdmin. Gunakan `127.0.0.1` sebagai `DB_HOST` pada mode jaringan WSL *mirrored*, atau alamat host Windows dari `ip route show default` pada mode NAT (pastikan akun MySQL mengizinkan koneksi dari WSL).
 
@@ -185,12 +185,6 @@ php artisan serve --host=127.0.0.1 --port=8010
 ```
 
 Biarkan terminal server tetap berjalan dan buka **http://127.0.0.1:8010/login** di browser. Tekan `Ctrl+C` di terminal untuk menghentikan server.
-
-> **Catatan pemecahan masalah:**
-> - **404 Not Found:** pastikan `artisan serve` dijalankan dari direktori proyek dan alamat port di browser sama dengan yang dicetak Artisan.
-> - **Connection refused / SQLSTATE [2002]:** pastikan layanan MySQL berjalan (`sudo service mysql status`) dan host/port di `.env` benar.
-> - **Access denied:** periksa kredensial database lalu jalankan `php artisan config:clear`.
-> - **Tampilan lama:** tekan `Ctrl+F5` di browser atau jalankan `php artisan view:clear`.
 
 ## Seeding
 
@@ -349,6 +343,3 @@ Suite integrasi membaca variabel `BININK_MYSQL_TEST_HOST`, `BININK_MYSQL_TEST_PO
 
 ![Tampilan responsif dashboard BinInk pada viewport ponsel](screenshots/14-dashboard-ponsel.png)
 
----
-
-[Lihat spesifikasi](docs/RESEARCH.md) · [Desain antarmuka](docs/DESIGN.md) · [Implementation plan](docs/superpowers/plans/2026-12-10-binink-implementation.md)

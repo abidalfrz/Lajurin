@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PORT="${PORT:-10000}"
+
+# Arahkan Apache ke port dinamis dari Render
+sed -i "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
+sed -i "s/:80/:${PORT}/g" /etc/apache2/sites-available/000-default.conf
+
+# Pastikan direktori storage dan cache dapat ditulis oleh www-data
+mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs storage/app/private/item-photos
+chown -R www-data:www-data storage bootstrap/cache
+chmod -R 775 storage bootstrap/cache
+
+# Optimasi konfigurasi Laravel untuk produksi
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+
+# Jalankan migrasi basis data secara otomatis
+php artisan migrate --force
+
+# Jalankan DemoSeeder secara idempoten jika diaktifkan lewat env
+if [ "${RUN_DEMO_SEEDER:-false}" = "true" ]; then
+  php artisan db:seed --class=DemoSeeder --force
+fi
+
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+exec apache2-foreground

@@ -290,57 +290,57 @@ Suite integrasi membaca variabel `LAJURIN_MYSQL_TEST_HOST`, `LAJURIN_MYSQL_TEST_
 
 **Halaman masuk**
 
-![Halaman masuk Lajurin dengan pemilih bahasa EN dan ID](screenshots/01-login.png)
+![Halaman masuk Lajurin dengan pemilih bahasa EN dan ID](submission/03_DOKUMENTASI/screenshots/01-login.png)
 
 **Dashboard gudang**
 
-![Dashboard Lajurin dengan ringkasan SKU, grafik mutasi 7 hari, kesehatan stok, dan daftar perhatian](screenshots/02-dashboard.png)
+![Dashboard Lajurin dengan ringkasan SKU, grafik mutasi 7 hari, kesehatan stok, dan daftar perhatian](submission/03_DOKUMENTASI/screenshots/02-dashboard.png)
 
 **Daftar barang**
 
-![Katalog barang lengkap dengan thumbnail foto, kategori, stok, dan status](screenshots/03-daftar-barang.png)
+![Katalog barang lengkap dengan thumbnail foto, kategori, stok, dan status](submission/03_DOKUMENTASI/screenshots/03-daftar-barang.png)
 
 **Filter stok menipis**
 
-![Daftar barang yang difilter berdasarkan status Low Stock](screenshots/04-filter-stok-menipis.png)
+![Daftar barang yang difilter berdasarkan status Low Stock](submission/03_DOKUMENTASI/screenshots/04-filter-stok-menipis.png)
 
 **Detail barang dan kartu stok**
 
-![Detail SKU ATK-001 beserta foto barang, KPI berikon, level stok terhadap minimum, dan riwayat kartu stok](screenshots/05-detail-barang-kartu-stok.png)
+![Detail SKU ATK-001 beserta foto barang, KPI berikon, level stok terhadap minimum, dan riwayat kartu stok](submission/03_DOKUMENTASI/screenshots/05-detail-barang-kartu-stok.png)
 
 **Form tambah barang**
 
-![Formulir penambahan barang baru beserta unggah foto barang](screenshots/06-tambah-barang.png)
+![Formulir penambahan barang baru beserta unggah foto barang](submission/03_DOKUMENTASI/screenshots/06-tambah-barang.png)
 
 **Pengelolaan kategori**
 
-![Halaman pengelolaan kategori barang oleh admin](screenshots/07-kategori.png)
+![Halaman pengelolaan kategori barang oleh admin](submission/03_DOKUMENTASI/screenshots/07-kategori.png)
 
 **Mutasi stok**
 
-![Halaman mutasi stok dua kolom dengan toggle masuk/keluar, pratinjau dampak saldo langsung, dan riwayat mutasi terbaru](screenshots/08-mutasi-stok.png)
+![Halaman mutasi stok dua kolom dengan toggle masuk/keluar, pratinjau dampak saldo langsung, dan riwayat mutasi terbaru](submission/03_DOKUMENTASI/screenshots/08-mutasi-stok.png)
 
 **Detail mutasi dan reversal**
 
-![Detail transaksi mutasi stok lengkap dengan formulir Reverse Movement](screenshots/09-detail-mutasi.png)
+![Detail transaksi mutasi stok lengkap dengan formulir Reverse Movement](submission/03_DOKUMENTASI/screenshots/09-detail-mutasi.png)
 
 **Stok opname**
 
-![Halaman pencatatan hitung fisik stok opname dan daftar persetujuan](screenshots/10-stok-opname.png)
+![Halaman pencatatan hitung fisik stok opname dan daftar persetujuan](submission/03_DOKUMENTASI/screenshots/10-stok-opname.png)
 
 **Laporan saldo stok**
 
-![Laporan saldo stok saat ini dengan filter kategori, status, dan tombol unduh CSV](screenshots/11-laporan-saldo.png)
+![Laporan saldo stok saat ini dengan filter kategori, status, dan tombol unduh CSV](submission/03_DOKUMENTASI/screenshots/11-laporan-saldo.png)
 
 **Laporan kartu stok**
 
-![Laporan kartu stok per barang yang menampilkan saldo awal, riwayat mutasi, dan saldo akhir](screenshots/12-laporan-kartu-stok.png)
+![Laporan kartu stok per barang yang menampilkan saldo awal, riwayat mutasi, dan saldo akhir](submission/03_DOKUMENTASI/screenshots/12-laporan-kartu-stok.png)
 
 **Pengelolaan pengguna**
 
-![Halaman manajemen akun pengguna, peran, dan status aktif oleh admin](screenshots/13-pengguna.png)
+![Halaman manajemen akun pengguna, peran, dan status aktif oleh admin](submission/03_DOKUMENTASI/screenshots/13-pengguna.png)
 
 **Dashboard pada layar ponsel**
 
-![Tampilan responsif dashboard Lajurin pada viewport ponsel](screenshots/14-dashboard-ponsel.png)
+![Tampilan responsif dashboard Lajurin pada viewport ponsel](submission/03_DOKUMENTASI/screenshots/14-dashboard-ponsel.png)
 

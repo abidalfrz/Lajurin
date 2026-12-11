@@ -7,10 +7,8 @@ PORT="${PORT:-10000}"
 sed -i "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -i "s/:80/:${PORT}/g" /etc/apache2/sites-available/000-default.conf
 
-# Pastikan direktori storage dan cache dapat ditulis oleh www-data
+# Pastikan direktori storage dan cache tersedia
 mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs storage/app/private/item-photos
-chown -R www-data:www-data storage bootstrap/cache
-chmod -R 775 storage bootstrap/cache
 
 # Optimasi konfigurasi Laravel untuk produksi
 php artisan config:clear
@@ -28,5 +26,9 @@ fi
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
+
+# Pastikan seluruh file hasil cache dan log dapat ditulis oleh Apache (www-data)
+chown -R www-data:www-data storage bootstrap/cache
+chmod -R 775 storage bootstrap/cache
 
 exec apache2-foreground

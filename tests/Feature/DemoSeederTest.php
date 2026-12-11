@@ -22,7 +22,7 @@ class DemoSeederTest extends TestCase
         $this->assertDatabaseCount('users', 3);
         foreach (['admin', 'warehouse_staff', 'manager'] as $role) {
             $this->assertDatabaseHas('users', [
-                'email' => $role.'@binink.example',
+                'email' => $role.'@lajurin.example',
                 'role' => $role,
                 'is_active' => true,
             ]);
@@ -41,7 +41,7 @@ class DemoSeederTest extends TestCase
             $this->assertNotEmpty(config('item-photos.demo')[$path]['url']);
         }
 
-        $admin = User::where('email', 'admin@binink.example')->firstOrFail();
+        $admin = User::where('email', 'admin@lajurin.example')->firstOrFail();
         $passwordHash = $admin->password;
         Item::where('sku', 'ATK-001')->update(['image_path' => null]);
         Item::where('sku', 'ATK-002')->update(['image_path' => 'item-photos/custom.png']);
@@ -63,7 +63,7 @@ class DemoSeederTest extends TestCase
         $this->assertSame(0, Artisan::call('db:seed', ['--class' => DemoSeeder::class]));
         $matched = preg_match('/Demo password: ([a-f0-9]{24})/', Artisan::output(), $matches);
         $this->assertSame(1, $matched);
-        $admin = User::where('email', 'admin@binink.example')->firstOrFail();
+        $admin = User::where('email', 'admin@lajurin.example')->firstOrFail();
         $this->assertTrue(Hash::check($matches[1], $admin->password));
     }
 }

@@ -15,10 +15,10 @@ class MySqlStockConcurrencyTest extends TestCase
 {
     public function test_concurrent_stock_issues_only_spend_available_stock_once(): void
     {
-        $database = getenv('BININK_MYSQL_TEST_DATABASE');
+        $database = getenv('LAJURIN_MYSQL_TEST_DATABASE');
 
         if (! $database) {
-            $this->markTestSkipped('Set BININK_MYSQL_TEST_DATABASE to a dedicated MySQL database ending in _test.');
+            $this->markTestSkipped('Set LAJURIN_MYSQL_TEST_DATABASE to a dedicated MySQL database ending in _test.');
         }
 
         $this->assertStringEndsWith('_test', $database);
@@ -26,11 +26,11 @@ class MySqlStockConcurrencyTest extends TestCase
         $originalMysqlConfig = config('database.connections.mysql');
         $connection = [
             'url' => null,
-            'host' => getenv('BININK_MYSQL_TEST_HOST') ?: '127.0.0.1',
-            'port' => getenv('BININK_MYSQL_TEST_PORT') ?: '3306',
+            'host' => getenv('LAJURIN_MYSQL_TEST_HOST') ?: '127.0.0.1',
+            'port' => getenv('LAJURIN_MYSQL_TEST_PORT') ?: '3306',
             'database' => $database,
-            'username' => getenv('BININK_MYSQL_TEST_USERNAME') ?: 'binink',
-            'password' => getenv('BININK_MYSQL_TEST_PASSWORD') ?: '',
+            'username' => getenv('LAJURIN_MYSQL_TEST_USERNAME') ?: 'lajurin',
+            'password' => getenv('LAJURIN_MYSQL_TEST_PASSWORD') ?: '',
             'unix_socket' => '',
         ];
         $workerEnvironment = [
@@ -47,7 +47,7 @@ class MySqlStockConcurrencyTest extends TestCase
         config(['database.default' => 'mysql', 'database.connections.mysql' => array_replace($originalMysqlConfig, $connection)]);
         DB::purge('mysql');
         $token = Str::lower(Str::random(16));
-        $barrier = sys_get_temp_dir().'/binink-stock-'.$token;
+        $barrier = sys_get_temp_dir().'/lajurin-stock-'.$token;
         $workers = [];
         $requestIds = [];
 

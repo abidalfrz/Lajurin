@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
-class BinInkTest extends TestCase
+class LajurinTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -20,8 +20,8 @@ class BinInkTest extends TestCase
     {
         $this->get('/login')->assertOk()->assertSee('Sign in');
         $this->post('/locale', ['locale' => 'jp'])->assertSessionHasErrors('locale');
-        $this->post('/locale', ['locale' => 'id'])->assertCookie('binink_locale');
-        $this->withCookie('binink_locale', 'id')->get('/login')->assertSee('Masuk');
+        $this->post('/locale', ['locale' => 'id'])->assertCookie('lajurin_locale');
+        $this->withCookie('lajurin_locale', 'id')->get('/login')->assertSee('Masuk');
     }
 
     public function test_stock_movements_are_atomic_authorized_and_idempotent(): void
@@ -89,7 +89,7 @@ class BinInkTest extends TestCase
 
         $filters = "tab=ledger&item={$item->id}&from=2026-12-10&to=2026-12-10";
         $this->get('/reports?'.$filters)->assertOk()->assertViewHas('opening', 20)->assertViewHas('closing', 17);
-        $csv = $this->withCookie('binink_locale', 'id')->get('/reports/csv?'.$filters)->assertOk()->streamedContent();
+        $csv = $this->withCookie('lajurin_locale', 'id')->get('/reports/csv?'.$filters)->assertOk()->streamedContent();
         $this->assertStringContainsString('Saldo Awal', $csv);
         $this->assertStringContainsString(",'=1+1,", $csv);
         $this->assertStringNotContainsString('Supplier', $csv);

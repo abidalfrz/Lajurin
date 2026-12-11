@@ -21,7 +21,9 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
+        $allowDemoInProd = ($_SERVER['RUN_DEMO_SEEDER'] ?? $_ENV['RUN_DEMO_SEEDER'] ?? getenv('RUN_DEMO_SEEDER') ?: '') === 'true';
+
+        if (! app()->environment(['local', 'testing']) && ! $allowDemoInProd) {
             throw new RuntimeException('Demo data is only available locally.');
         }
 

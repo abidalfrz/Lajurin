@@ -27,7 +27,7 @@ class DemoSeeder extends Seeder
             throw new RuntimeException('Demo data is only available locally.');
         }
 
-        $configuredPassword = $_SERVER['LAJURIN_DEMO_PASSWORD'] ?? $_ENV['LAJURIN_DEMO_PASSWORD'] ?? '';
+        $configuredPassword = $_SERVER['LAJURIN_DEMO_PASSWORD'] ?? $_ENV['LAJURIN_DEMO_PASSWORD'] ?? (getenv('LAJURIN_DEMO_PASSWORD') ?: '');
         $password = $configuredPassword === '' ? bin2hex(random_bytes(12)) : $configuredPassword;
 
         if (strlen($password) < 12 || strlen($password) > 72) {

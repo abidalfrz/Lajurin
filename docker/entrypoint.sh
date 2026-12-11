@@ -3,9 +3,9 @@ set -euo pipefail
 
 PORT="${PORT:-10000}"
 
-# Arahkan Apache ke port dinamis dari Render
-sed -i "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -i "s/:80/:${PORT}/g" /etc/apache2/sites-available/000-default.conf
+# Arahkan Apache ke port dinamis dari platform (idempoten saat restart)
+sed -ri "s/Listen [0-9]+/Listen ${PORT}/g" /etc/apache2/ports.conf
+sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
 # Pastikan direktori storage dan cache tersedia
 mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs storage/app/private/item-photos

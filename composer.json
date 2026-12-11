@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "binink/binink",
+    "name": "lajurin/lajurin",
     "type": "project",
-    "description": "BinInk warehouse inventory management.",
+    "description": "Lajurin warehouse inventory management.",
     "keywords": [
         "laravel",
         "framework"

@@ -99,7 +99,7 @@ erDiagram
 - **PHP 8.3 atau lebih baru** dengan ekstensi `pdo_mysql` dan `intl` (serta `pdo_sqlite` untuk suite pengujian umum).
 - **Laravel 13** sebagai framework aplikasi, **Composer** untuk manajemen dependensi PHP, **PHPUnit 12.5** untuk pengujian, dan **Laravel Pint** untuk standar gaya kode.
 - **MySQL 8.4 (InnoDB)** untuk penyimpanan data dan penguncian transaksi produksi; SQLite in-memory untuk pengujian fitur otomatis.
-- **Blade, CSS statis (`public/binink.css`), dan JavaScript statis (`public/binink.js`)** tanpa proses build Node/Vite. Font **IBM Plex Sans** disimpan lokal di `public/fonts/`.
+- **Blade, CSS statis (`public/lajurin.css`), dan JavaScript statis (`public/lajurin.js`)** tanpa proses build Node/Vite. Font **IBM Plex Sans** disimpan lokal di `public/fonts/`.
 - Izin tulis pada direktori `storage/` (termasuk `storage/app/private/item-photos`) dan `bootstrap/cache/`.
 
 Periksa perangkat lunak yang tersedia:
@@ -142,36 +142,37 @@ sudo mysql
 Di prompt `mysql>`, buat database dan pengguna khusus Lajurin (ganti `GANTI_PASSWORD_INI` dengan kata sandi pilihan Anda):
 
 ```sql
-CREATE DATABASE binink
+CREATE DATABASE lajurin
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-CREATE USER 'binink'@'127.0.0.1' IDENTIFIED BY 'GANTI_PASSWORD_INI';
-GRANT ALL PRIVILEGES ON binink.* TO 'binink'@'127.0.0.1';
+CREATE USER 'lajurin'@'127.0.0.1' IDENTIFIED BY 'GANTI_PASSWORD_INI';
+GRANT ALL PRIVILEGES ON lajurin.* TO 'lajurin'@'127.0.0.1';
 EXIT;
 ```
 
 Uji koneksi dari terminal Ubuntu:
 
 ```bash
-mysql -h 127.0.0.1 -P 3306 -u binink -p binink -e "SELECT DATABASE(), VERSION();"
+mysql -h 127.0.0.1 -P 3306 -u lajurin -p lajurin -e "SELECT DATABASE(), VERSION();"
 ```
 
 #### Opsi B (Database XAMPP di Windows)
 
-Nyalakan layanan **MySQL** di XAMPP, lalu buat database `binink` dan pengguna khusus di phpMyAdmin. Gunakan `127.0.0.1` sebagai `DB_HOST` pada mode jaringan WSL *mirrored*, atau alamat host Windows dari `ip route show default` pada mode NAT (pastikan akun MySQL mengizinkan koneksi dari WSL).
+Nyalakan layanan **MySQL** di XAMPP, lalu buat database `lajurin` dan pengguna khusus di phpMyAdmin. Gunakan `127.0.0.1` sebagai `DB_HOST` pada mode jaringan WSL *mirrored*, atau alamat host Windows dari `ip route show default` pada mode NAT (pastikan akun MySQL mengizinkan koneksi dari WSL).
 
 ### 3. Konfigurasi aplikasi
 
 Edit `.env` dan sesuaikan pengaturan database serta URL aplikasi (ganti port bila menjalankan di port selain `8000`, misalnya `8010`):
 
 ```dotenv
+APP_NAME=Lajurin
 APP_ENV=local
 APP_URL=http://127.0.0.1:8010
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=binink
-DB_USERNAME=binink
+DB_DATABASE=lajurin
+DB_USERNAME=lajurin
 DB_PASSWORD="GANTI_PASSWORD_INI"
 ```
 
@@ -192,20 +193,20 @@ Biarkan terminal server tetap berjalan dan buka **http://127.0.0.1:8010/login** 
 
 | Peran | Email demo |
 |---|---|
-| Admin | `admin@binink.example` |
-| Warehouse Staff | `warehouse_staff@binink.example` |
-| Manager | `manager@binink.example` |
+| Admin | `admin@lajurin.example` |
+| Warehouse Staff | `warehouse_staff@lajurin.example` |
+| Manager | `manager@lajurin.example` |
 
-Secara default, `DemoSeeder` membuat kata sandi acak dan menampilkannya di terminal saat akun baru dibuat. Anda juga dapat menetapkan kata sandi khusus (12–72 karakter) melalui variabel lingkungan `BININK_DEMO_PASSWORD`:
+Secara default, `DemoSeeder` membuat kata sandi acak dan menampilkannya di terminal saat akun baru dibuat. Anda juga dapat menetapkan kata sandi khusus (12–72 karakter) melalui variabel lingkungan `LAJURIN_DEMO_PASSWORD`:
 
 ```bash
-BININK_DEMO_PASSWORD="kata-sandi-demo-minimal-12-karakter" php artisan db:seed
+LAJURIN_DEMO_PASSWORD="kata-sandi-demo-minimal-12-karakter" php artisan db:seed
 ```
 
 Untuk menyiapkan database kosong tanpa data demo, buat akun administrator secara interaktif menggunakan perintah:
 
 ```bash
-php artisan binink:admin
+php artisan lajurin:admin
 ```
 
 Untuk mencoba alur demo: buka kartu **Low Stock** di dasbor, pilih SKU `ATK-001` (*A4 Paper*), lalu lihat **Stock Card** (saldo awal demo 2 dari penerimaan 20 dan pengeluaran 18). Sebagai Admin, buka detail pengeluaran tersebut dan jalankan **Reverse Movement** untuk mengembalikan saldo menjadi 20.
@@ -228,9 +229,9 @@ InventoryKu/
 │   ├── migrations/              # skema tabel users, categories, items, stock_movements, stock_counts
 │   └── seeders/                 # DatabaseSeeder dan DemoSeeder
 ├── lang/                        # terjemahan antarmuka & validasi (en dan id)
-├── public/                      # document root, binink.css, binink.js, logo SVG, font lokal
-├── resources/views/             # tampilan Blade (binink/, components/, errors/)
-├── routes/                      # web.php (rute HTTP) dan console.php (perintah binink:admin)
+├── public/                      # document root, lajurin.css, lajurin.js, logo SVG, font lokal
+├── resources/views/             # tampilan Blade (lajurin/, components/, errors/)
+├── routes/                      # web.php (rute HTTP) dan console.php (perintah lajurin:admin)
 ├── screenshots/                 # dokumentasi tangkapan layar aplikasi
 ├── storage/                     # log, cache, dan foto unggahan privat (storage/app/private/item-photos)
 ├── tests/                       # Feature tests dan Integration concurrency test (MySQL InnoDB)
@@ -238,7 +239,7 @@ InventoryKu/
 └── artisan                      # CLI Laravel
 ```
 
-Route di `routes/web.php` mengarahkan permintaan ke controller setelah melewati middleware autentikasi, status aktif, locale, dan Gate peran. Controller mendelegasikan operasi baca kompleks ke `InventoryQueries` dan operasi penulisan stok ke `StockMovementService` agar seluruh perubahan saldo berjalan dalam transaksi database yang aman terhadap konkurensi. Hasilnya dirender langsung oleh view Blade dengan gaya dari `public/binink.css`.
+Route di `routes/web.php` mengarahkan permintaan ke controller setelah melewati middleware autentikasi, status aktif, locale, dan Gate peran. Controller mendelegasikan operasi baca kompleks ke `InventoryQueries` dan operasi penulisan stok ke `StockMovementService` agar seluruh perubahan saldo berjalan dalam transaksi database yang aman terhadap konkurensi. Hasilnya dirender langsung oleh view Blade dengan gaya dari `public/lajurin.css`.
 
 ## Penyimpanan, keamanan, dan batasan
 
@@ -270,14 +271,14 @@ composer test
 vendor/bin/pint --test
 ```
 
-Untuk menguji konkurensi transaksi paralel secara nyata pada MySQL InnoDB (`tests/Integration/MySqlStockConcurrencyTest.php`), siapkan database MySQL **terpisah** dengan nama berakhiran `_test` (misalnya `binink_test`), jalankan migrasi, lalu jalankan suite `Integration`:
+Untuk menguji konkurensi transaksi paralel secara nyata pada MySQL InnoDB (`tests/Integration/MySqlStockConcurrencyTest.php`), siapkan database MySQL **terpisah** dengan nama berakhiran `_test` (misalnya `lajurin_test`), jalankan migrasi, lalu jalankan suite `Integration`:
 
 ```bash
-DB_DATABASE=binink_test php artisan migrate
-BININK_MYSQL_TEST_DATABASE=binink_test composer test -- --testsuite Integration
+DB_DATABASE=lajurin_test php artisan migrate
+LAJURIN_MYSQL_TEST_DATABASE=lajurin_test composer test -- --testsuite Integration
 ```
 
-Suite integrasi membaca variabel `BININK_MYSQL_TEST_HOST`, `BININK_MYSQL_TEST_PORT`, `BININK_MYSQL_TEST_USERNAME`, dan `BININK_MYSQL_TEST_PASSWORD` jika berbeda dari default `127.0.0.1:3306` dan pengguna `binink`. Skenario konkurensi memastikan dua pengeluaran paralel masing-masing 8 dari saldo 10 menghasilkan tepat satu transaksi berhasil, satu ditolak, saldo akhir 2, dan pengiriman ulang permintaan yang berhasil tidak menulis mutasi kedua.
+Suite integrasi membaca variabel `LAJURIN_MYSQL_TEST_HOST`, `LAJURIN_MYSQL_TEST_PORT`, `LAJURIN_MYSQL_TEST_USERNAME`, dan `LAJURIN_MYSQL_TEST_PASSWORD` jika berbeda dari default `127.0.0.1:3306` dan pengguna `lajurin`. Skenario konkurensi memastikan dua pengeluaran paralel masing-masing 8 dari saldo 10 menghasilkan tepat satu transaksi berhasil, satu ditolak, saldo akhir 2, dan pengiriman ulang permintaan yang berhasil tidak menulis mutasi kedua.
 
 ### Daftar penerimaan MVP
 

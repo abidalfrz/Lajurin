@@ -7,11 +7,12 @@ RUN apt-get update \
        git \
        unzip \
        libzip-dev \
+       libicu-dev \
        libpng-dev \
        libjpeg62-turbo-dev \
        libwebp-dev \
     && docker-php-ext-configure gd --with-jpeg --with-webp \
-    && docker-php-ext-install -j$(nproc) pdo_mysql gd bcmath zip \
+    && docker-php-ext-install -j$(nproc) pdo_mysql gd bcmath zip intl \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 

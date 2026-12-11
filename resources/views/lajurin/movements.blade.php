@@ -1,4 +1,4 @@
-@extends('binink.layout')
+@extends('lajurin.layout')
 @section('title', __('ui.movements'))
 
 @section('content')
@@ -19,7 +19,7 @@
         <section class="panel">
             <div class="panel-heading">
                 <div class="panel-title-row">
-                    <span class="icon-tile tone-teal"><x-binink-icon name="movement" /></span>
+                    <span class="icon-tile tone-teal"><x-lajurin-icon name="movement" /></span>
                     <div>
                         <h2>{{ __('ui.record') }}</h2>
                     </div>
@@ -35,14 +35,14 @@
                         <label class="segment-option segment-in">
                             <input type="radio" name="type" value="in" @checked($selectedType === 'in')>
                             <span class="segment-face">
-                                <x-binink-icon name="stock-in" />
+                                <x-lajurin-icon name="stock-in" />
                                 <span>{{ __('ui.type_in') }}</span>
                             </span>
                         </label>
                         <label class="segment-option segment-out">
                             <input type="radio" name="type" value="out" @checked($selectedType === 'out')>
                             <span class="segment-face">
-                                <x-binink-icon name="stock-out" />
+                                <x-lajurin-icon name="stock-out" />
                                 <span>{{ __('ui.type_out') }}</span>
                             </span>
                         </label>
@@ -50,7 +50,7 @@
                     @error('type')<span class="field-message" role="alert">{{ $message }}</span>@enderror
                 </fieldset>
 
-                <x-binink-field name="item_id" :label="__('ui.item')" as="select" required>
+                <x-lajurin-field name="item_id" :label="__('ui.item')" as="select" required>
                     <option value="">{{ __('ui.choose_item') }}</option>
                     @foreach ($items as $item)
                         <option value="{{ $item->id }}"
@@ -63,29 +63,29 @@
                                 data-category="{{ $item->category->name }}"
                                 @selected((string) old('item_id', request('item')) === (string) $item->id)>{{ $item->sku }} · {{ $item->name }}</option>
                     @endforeach
-                </x-binink-field>
+                </x-lajurin-field>
 
                 <div class="field-row">
                     <div class="quantity-field-wrap">
-                        <x-binink-field name="quantity" :label="__('ui.quantity')" type="number" min="1" max="2147483647" :value="old('quantity')" required />
+                        <x-lajurin-field name="quantity" :label="__('ui.quantity')" type="number" min="1" max="2147483647" :value="old('quantity')" required />
                         <div class="quick-qty" aria-label="{{ __('ui.quantity') }}">
                             @foreach ([1, 5, 10, 25] as $step)
                                 <button type="button" class="qty-chip" data-qty-add="{{ $step }}">+{{ $step }}</button>
                             @endforeach
                         </div>
                     </div>
-                    <x-binink-field name="counterparty" :label="__('ui.counterparty')" maxlength="160" :value="old('counterparty')" required />
+                    <x-lajurin-field name="counterparty" :label="__('ui.counterparty')" maxlength="160" :value="old('counterparty')" required />
                 </div>
 
                 <div class="field-row">
-                    <x-binink-field name="reference" :label="__('ui.reference')" maxlength="120" :value="old('reference')" />
-                    <x-binink-field name="reason" :label="__('ui.reason')" maxlength="500" :value="old('reason')" :placeholder="__('ui.opening_reason')" />
+                    <x-lajurin-field name="reference" :label="__('ui.reference')" maxlength="120" :value="old('reference')" />
+                    <x-lajurin-field name="reason" :label="__('ui.reason')" maxlength="500" :value="old('reason')" :placeholder="__('ui.opening_reason')" />
                 </div>
 
-                <x-binink-action-error name="request_id" />
+                <x-lajurin-action-error name="request_id" />
                 <div class="form-actions">
                     <button type="submit">
-                        <x-binink-icon name="movement" />
+                        <x-lajurin-icon name="movement" />
                         <span>{{ __('ui.record') }}</span>
                     </button>
                 </div>
@@ -95,7 +95,7 @@
         <aside class="panel movement-preview" aria-live="polite">
             <div class="panel-heading">
                 <div class="panel-title-row">
-                    <span class="icon-tile tone-blue"><x-binink-icon name="layers" /></span>
+                    <span class="icon-tile tone-blue"><x-lajurin-icon name="layers" /></span>
                     <div>
                         <h2>{{ __('ui.live_preview') }}</h2>
                         <p data-preview-subtitle>{{ __('ui.live_preview_hint') }}</p>
@@ -104,9 +104,9 @@
             </div>
 
             <div class="preview-item-banner" data-preview-item hidden>
-                <span class="sku-chip"><x-binink-icon name="hash" /> <span data-preview-sku></span></span>
+                <span class="sku-chip"><x-lajurin-icon name="hash" /> <span data-preview-sku></span></span>
                 <strong data-preview-name></strong>
-                <span class="muted"><x-binink-icon name="tag" /> <span data-preview-category></span></span>
+                <span class="muted"><x-lajurin-icon name="tag" /> <span data-preview-category></span></span>
             </div>
 
             <div class="projection-box">
@@ -114,7 +114,7 @@
                     <span class="muted">{{ __('ui.available') }}</span>
                     <strong data-stock-display>—</strong>
                 </div>
-                <span class="projection-arrow" aria-hidden="true"><x-binink-icon name="arrow" /></span>
+                <span class="projection-arrow" aria-hidden="true"><x-lajurin-icon name="arrow" /></span>
                 <div class="projection-metric">
                     <span class="muted">{{ __('ui.projected_stock') }}</span>
                     <div class="projection-after">
@@ -137,8 +137,8 @@
             <p class="preview-notice" data-preview-message>{{ __('ui.live_preview_hint') }}</p>
 
             <ul class="guardrail-list">
-                <li><x-binink-icon name="shield-check" /> <span>{{ __('ui.guardrail_lock') }}</span></li>
-                <li><x-binink-icon name="history" /> <span>{{ __('ui.guardrail_ledger') }}</span></li>
+                <li><x-lajurin-icon name="shield-check" /> <span>{{ __('ui.guardrail_lock') }}</span></li>
+                <li><x-lajurin-icon name="history" /> <span>{{ __('ui.guardrail_ledger') }}</span></li>
             </ul>
         </aside>
     </div>
@@ -146,12 +146,12 @@
     <section class="panel">
         <div class="panel-heading">
             <div class="panel-title-row">
-                <span class="icon-tile tone-amber"><x-binink-icon name="history" /></span>
+                <span class="icon-tile tone-amber"><x-lajurin-icon name="history" /></span>
                 <div>
                     <h2>{{ __('ui.recent') }}</h2>
                 </div>
             </div>
         </div>
-        @include('binink.movement-table')
+        @include('lajurin.movement-table')
     </section>
 @endsection

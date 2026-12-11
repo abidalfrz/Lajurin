@@ -1,4 +1,4 @@
-@extends('binink.layout')
+@extends('lajurin.layout')
 @section('title', __('ui.counts'))
 
 @section('content')
@@ -6,13 +6,13 @@
     <section class="panel">
         <form action="{{ route('counts.store') }}" method="post" class="filters">
             @csrf
-            <x-binink-field name="item_id" :label="__('ui.item')" as="select" required>
+            <x-lajurin-field name="item_id" :label="__('ui.item')" as="select" required>
                     @foreach ($items as $item)
                         <option value="{{ $item->id }}" @selected((string) old('item_id') === (string) $item->id)>{{ $item->sku }} · {{ $item->name }}</option>
                     @endforeach
-            </x-binink-field>
-            <x-binink-field name="physical_stock" :label="__('ui.physical')" type="number" min="0" max="2147483647" :value="old('physical_stock')" required />
-            <x-binink-field name="reason" :label="__('ui.reason')" maxlength="500" :value="old('reason')" required />
+            </x-lajurin-field>
+            <x-lajurin-field name="physical_stock" :label="__('ui.physical')" type="number" min="0" max="2147483647" :value="old('physical_stock')" required />
+            <x-lajurin-field name="reason" :label="__('ui.reason')" maxlength="500" :value="old('reason')" required />
             <button type="submit">{{ __('ui.save') }}</button>
         </form>
     </section>
@@ -44,7 +44,7 @@
                                         <form method="post" action="{{ route('counts.approve', $count) }}" data-confirm="{{ __('ui.approve') }} · {{ $count->item->sku }}?">
                                             @csrf
                                             <button type="submit">{{ __('ui.approve') }}</button>
-                                            <x-binink-action-error name="item_id" bag="stock-count-{{ $count->id }}" />
+                                            <x-lajurin-action-error name="item_id" bag="stock-count-{{ $count->id }}" />
                                         </form>
                                     @endcan
                                 @endif
@@ -56,6 +56,6 @@
                 </tbody>
             </table>
         </div>
-        {{ $counts->links('binink.pagination') }}
+        {{ $counts->links('lajurin.pagination') }}
     </section>
 @endsection

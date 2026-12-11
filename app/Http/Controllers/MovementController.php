@@ -14,7 +14,7 @@ class MovementController extends Controller
     {
         $movements = StockMovement::with(['item', 'user'])->latest('posted_at')->orderByDesc('id')->paginate(20);
 
-        return view('binink.movements', ['movements' => $movements, 'items' => Item::with('category')->where('is_active', true)->orderBy('name')->get()]);
+        return view('lajurin.movements', ['movements' => $movements, 'items' => Item::with('category')->where('is_active', true)->orderBy('name')->get()]);
     }
 
     public function store(Request $request, StockMovementService $service)
@@ -36,7 +36,7 @@ class MovementController extends Controller
 
     public function show(StockMovement $movement)
     {
-        return view('binink.movement', ['movement' => $movement->load(['item', 'user', 'original', 'reversal'])]);
+        return view('lajurin.movement', ['movement' => $movement->load(['item', 'user', 'original', 'reversal'])]);
     }
 
     public function reverse(Request $request, StockMovement $movement, StockMovementService $service)

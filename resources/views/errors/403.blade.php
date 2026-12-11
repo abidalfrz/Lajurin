@@ -1,4 +1,4 @@
-@extends('binink.layout')
+@extends('lajurin.layout')
 @section('title', __('ui.forbidden'))
 
 @section('content')

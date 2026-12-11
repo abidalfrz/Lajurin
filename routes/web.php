@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/locale', LocaleController::class)->name('locale');
 Route::middleware('guest')->group(function (): void {
-    Route::view('/login', 'binink.login')->name('login');
+    Route::view('/login', 'lajurin.login')->name('login');
     Route::post('/login', [SessionController::class, 'store'])->name('login.store');
 });
 Route::post('/logout', [SessionController::class, 'destroy'])->middleware('auth')->name('logout');

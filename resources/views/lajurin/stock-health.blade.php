@@ -7,7 +7,7 @@
 <section class="panel dashboard-panel">
     <div class="panel-heading">
         <div><h2>{{ __('ui.stock_health') }}</h2><p>{{ __('ui.stock_health_description') }}</p></div>
-        <span class="icon-tile tone-teal"><x-binink-icon name="box" /></span>
+        <span class="icon-tile tone-teal"><x-lajurin-icon name="box" /></span>
     </div>
     <div class="stock-health">
         <div class="stock-ring {{ $total === 0 ? 'stock-ring-empty' : '' }}" style="--healthy-end: {{ $healthyEnd }}%; --low-end: {{ $lowEnd }}%" aria-hidden="true">

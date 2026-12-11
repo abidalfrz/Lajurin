@@ -15,7 +15,7 @@
                 <tr>
                     <td>
                         <a class="item-link" href="{{ route('items.show', $row) }}">
-                            <x-binink-item-photo :item="$row" />
+                            <x-lajurin-item-photo :item="$row" />
                             <span><strong>{{ $row->name }}</strong><small class="cell-detail">{{ $row->sku }}</small></span>
                         </a>
                     </td>
@@ -25,9 +25,9 @@
                     <td><span class="badge {{ $status }}">{{ __('ui.'.$status) }}</span></td>
                 </tr>
             @empty
-                <tr><td colspan="5" class="empty"><span class="icon-tile tone-teal"><x-binink-icon name="box" /></span><p>{{ __('ui.no_items') }}</p></td></tr>
+                <tr><td colspan="5" class="empty"><span class="icon-tile tone-teal"><x-lajurin-icon name="box" /></span><p>{{ __('ui.no_items') }}</p></td></tr>
             @endforelse
         </tbody>
     </table>
 </div>
-{{ $items->links('binink.pagination') }}
+{{ $items->links('lajurin.pagination') }}

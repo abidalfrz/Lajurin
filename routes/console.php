@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
-Artisan::command('binink:admin', function (): int {
+Artisan::command('lajurin:admin', function (): int {
     $input = [
         'name' => trim((string) $this->ask('Name')),
         'email' => Str::lower(trim((string) $this->ask('Email'))),

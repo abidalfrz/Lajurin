@@ -25,11 +25,11 @@ class DemoSeeder extends Seeder
             throw new RuntimeException('Demo data is only available locally.');
         }
 
-        $configuredPassword = $_SERVER['BININK_DEMO_PASSWORD'] ?? $_ENV['BININK_DEMO_PASSWORD'] ?? '';
+        $configuredPassword = $_SERVER['LAJURIN_DEMO_PASSWORD'] ?? $_ENV['LAJURIN_DEMO_PASSWORD'] ?? '';
         $password = $configuredPassword === '' ? bin2hex(random_bytes(12)) : $configuredPassword;
 
         if (strlen($password) < 12 || strlen($password) > 72) {
-            throw new RuntimeException('Set BININK_DEMO_PASSWORD to a password between 12 and 72 bytes.');
+            throw new RuntimeException('Set LAJURIN_DEMO_PASSWORD to a password between 12 and 72 bytes.');
         }
 
         $newAccounts = DB::transaction(function () use ($password): array {
@@ -37,7 +37,7 @@ class DemoSeeder extends Seeder
             $created = [];
 
             foreach (self::ACCOUNTS as $role => $name) {
-                $email = $role.'@binink.example';
+                $email = $role.'@lajurin.example';
                 $account = User::firstOrCreate(
                     ['email' => $email],
                     ['name' => $name, 'role' => $role, 'password' => $password],
@@ -67,7 +67,7 @@ class DemoSeeder extends Seeder
         if ($configuredPassword === '') {
             $this->command?->line('Demo password: '.$password);
         } else {
-            $this->command?->line('New accounts use BININK_DEMO_PASSWORD.');
+            $this->command?->line('New accounts use LAJURIN_DEMO_PASSWORD.');
         }
     }
 

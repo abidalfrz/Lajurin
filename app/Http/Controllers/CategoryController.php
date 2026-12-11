@@ -12,7 +12,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        return view('binink.categories', ['categories' => Category::withCount('items')->orderBy('name')->paginate(20)]);
+        return view('lajurin.categories', ['categories' => Category::withCount('items')->orderBy('name')->paginate(20)]);
     }
 
     public function store(Request $request)

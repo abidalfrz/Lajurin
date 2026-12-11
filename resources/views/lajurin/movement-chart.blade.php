@@ -7,7 +7,7 @@
 <section class="panel dashboard-panel movement-panel">
     <div class="panel-heading">
         <div><h2>{{ __('ui.movement_activity') }}</h2><p>{{ __('ui.movement_volume') }}</p></div>
-        <span class="period-label"><x-binink-icon name="calendar" /> {{ __('ui.last_seven_days') }}</span>
+        <span class="period-label"><x-lajurin-icon name="calendar" /> {{ __('ui.last_seven_days') }}</span>
     </div>
     @if ($peak > 0)
         <div class="movement-chart" aria-hidden="true">
@@ -43,6 +43,6 @@
             <span><i class="legend-dot tone-out"></i>{{ __('ui.type_out') }}</span>
         </div>
     @else
-        <div class="empty chart-empty"><span class="icon-tile tone-teal"><x-binink-icon name="report" /></span><p>{{ __('ui.no_chart_data') }}</p></div>
+        <div class="empty chart-empty"><span class="icon-tile tone-teal"><x-lajurin-icon name="report" /></span><p>{{ __('ui.no_chart_data') }}</p></div>
     @endif
 </section>

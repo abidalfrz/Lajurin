@@ -15,7 +15,7 @@ class UserController extends Controller
 
     public function index()
     {
-        return view('binink.users', ['users' => User::orderBy('name')->paginate(20), 'roles' => self::ROLES]);
+        return view('lajurin.users', ['users' => User::orderBy('name')->paginate(20), 'roles' => self::ROLES]);
     }
 
     public function store(Request $request)

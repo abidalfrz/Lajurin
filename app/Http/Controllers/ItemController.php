@@ -23,7 +23,7 @@ class ItemController extends Controller
             'category' => ['nullable', 'integer', 'exists:categories,id'],
         ]);
 
-        return view('binink.items', [
+        return view('lajurin.items', [
             'items' => $queries->items($filters)->orderBy('sku')->paginate(20)->withQueryString(),
             'categories' => Category::orderBy('name')->get(),
         ]);
@@ -31,7 +31,7 @@ class ItemController extends Controller
 
     public function show(Item $item)
     {
-        return view('binink.item', [
+        return view('lajurin.item', [
             'item' => $item->load('category')->loadCount('counts'),
             'movements' => $item->movements()->with(['item', 'user'])->latest('posted_at')->orderByDesc('id')->paginate(20),
         ]);
@@ -94,7 +94,7 @@ class ItemController extends Controller
 
     private function form(Item $item)
     {
-        return view('binink.item-form', ['item' => $item, 'categories' => Category::orderBy('name')->get()]);
+        return view('lajurin.item-form', ['item' => $item, 'categories' => Category::orderBy('name')->get()]);
     }
 
     private function save(Request $request, Item $item): void

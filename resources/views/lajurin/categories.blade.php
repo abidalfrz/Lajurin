@@ -1,4 +1,4 @@
-@extends('binink.layout')
+@extends('lajurin.layout')
 @section('title', __('ui.categories'))
 
 @section('content')
@@ -7,7 +7,7 @@
         <section class="panel">
             <form action="{{ route('categories.store') }}" method="post" class="filters">
                 @csrf
-                <x-binink-field name="name" id="category-create-name" :label="__('ui.name')" :value="old('name')" required maxlength="120" />
+                <x-lajurin-field name="name" id="category-create-name" :label="__('ui.name')" :value="old('name')" required maxlength="120" />
                 <button type="submit">{{ __('ui.add_category') }}</button>
             </form>
         </section>
@@ -27,11 +27,11 @@
                             <summary>{{ __('ui.edit') }}</summary>
                             <form action="{{ route('categories.update', $category) }}" method="post" class="filters">
                                 @csrf @method('PUT')
-                                <x-binink-field name="name" id="{{ $bag }}-name" :bag="$bag" :label="__('ui.name')" :value="$hasErrors ? old('name', $category->name) : $category->name" maxlength="120" required />
-                                <x-binink-field name="is_active" id="{{ $bag }}-status" :bag="$bag" :label="__('ui.status')" as="select">
+                                <x-lajurin-field name="name" id="{{ $bag }}-name" :bag="$bag" :label="__('ui.name')" :value="$hasErrors ? old('name', $category->name) : $category->name" maxlength="120" required />
+                                <x-lajurin-field name="is_active" id="{{ $bag }}-status" :bag="$bag" :label="__('ui.status')" as="select">
                                     <option value="1" @selected((bool) $active)>{{ __('ui.active') }}</option>
                                     <option value="0" @selected(! (bool) $active)>{{ __('ui.inactive') }}</option>
-                                </x-binink-field>
+                                </x-lajurin-field>
                                 <button type="submit">{{ __('ui.save') }}</button>
                             </form>
                             @if ($category->items_count === 0)
@@ -40,7 +40,7 @@
                                     <button class="danger" type="submit">{{ __('ui.delete') }}</button>
                                 </form>
                             @endif
-                            <x-binink-action-error name="category" :bag="$bag" />
+                            <x-lajurin-action-error name="category" :bag="$bag" />
                         </details>
                     @endcan
                 </li>
@@ -48,6 +48,6 @@
                 <li>{{ __('ui.empty') }}</li>
             @endforelse
         </ul>
-        {{ $categories->links('binink.pagination') }}
+        {{ $categories->links('lajurin.pagination') }}
     </section>
 @endsection

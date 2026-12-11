@@ -25,7 +25,7 @@
                     <td><a href="{{ route('items.show', $entry->item) }}">{{ $entry->item->sku }}</a></td>
                     <td>
                         <span class="movement-tag movement-{{ $entry->type }}">
-                            <x-binink-icon :name="$movementIcons[$entry->type] ?? 'movement'" />
+                            <x-lajurin-icon :name="$movementIcons[$entry->type] ?? 'movement'" />
                             {{ __('ui.type_'.$entry->type) }}
                         </span>
                     </td>
@@ -44,5 +44,5 @@
     </table>
 </div>
 @if ($movements instanceof \Illuminate\Contracts\Pagination\Paginator)
-    {{ $movements->links('binink.pagination') }}
+    {{ $movements->links('lajurin.pagination') }}
 @endif

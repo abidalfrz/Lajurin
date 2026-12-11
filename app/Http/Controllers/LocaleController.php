@@ -19,6 +19,6 @@ class LocaleController extends Controller
             $previous = $request->user() ? route('dashboard') : route('login');
         }
 
-        return redirect()->to($previous)->withCookie(cookie('binink_locale', $validated['locale'], 525600));
+        return redirect()->to($previous)->withCookie(cookie('lajurin_locale', $validated['locale'], 525600));
     }
 }

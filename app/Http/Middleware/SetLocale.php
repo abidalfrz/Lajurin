@@ -10,7 +10,7 @@ class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $request->cookie('binink_locale');
+        $locale = $request->cookie('lajurin_locale');
         app()->setLocale(in_array($locale, ['en', 'id'], true) ? $locale : 'en');
 
         return $next($request);

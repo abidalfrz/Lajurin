@@ -19,7 +19,7 @@ class DashboardController extends Controller
             'today' => $queries->movements(['from' => $today->toDateString(), 'to' => $today->toDateString()])->count(),
         ];
 
-        return view('binink.dashboard', [
+        return view('lajurin.dashboard', [
             'today' => $today,
             'counts' => $counts,
             'stockHealth' => [

@@ -1,4 +1,4 @@
-@extends('binink.layout')
+@extends('lajurin.layout')
 @section('title', __('ui.movement'))
 
 @section('content')
@@ -7,7 +7,7 @@
         <a class="button secondary" href="{{ route('items.show', $movement->item) }}">{{ __('ui.ledger') }}</a>
     </div>
     <section class="panel">
-        @include('binink.movement-table', ['movements' => [$movement]])
+        @include('lajurin.movement-table', ['movements' => [$movement]])
         <dl class="details">
             <div><dt>{{ __('ui.counterparty') }}</dt><dd>{{ $movement->counterparty ?? '—' }}</dd></div>
             <div><dt>{{ __('ui.reference') }}</dt><dd>{{ $movement->reference ?? '—' }}</dd></div>
@@ -27,9 +27,9 @@
                 <form method="post" action="{{ route('movements.reverse', $movement) }}" class="form-stack narrow" data-confirm="{{ __('ui.reverse') }} #{{ $movement->id }}?">
                     @csrf
                     <input type="hidden" name="request_id" value="{{ old('request_id', (string) Str::uuid()) }}">
-                    <x-binink-field name="reason" :label="__('ui.reason')" as="textarea" maxlength="500" :value="old('reason')" required />
+                    <x-lajurin-field name="reason" :label="__('ui.reason')" as="textarea" maxlength="500" :value="old('reason')" required />
                     @foreach (['request_id', 'quantity', 'item_id'] as $errorKey)
-                        <x-binink-action-error :name="$errorKey" />
+                        <x-lajurin-action-error :name="$errorKey" />
                     @endforeach
                     <button class="danger" type="submit">{{ __('ui.reverse') }}</button>
                 </form>

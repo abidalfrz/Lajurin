@@ -17,7 +17,7 @@ class ReportController extends Controller
         $query = $this->rows($queries, $tab, $filters);
         [$opening, $closing] = $this->balances($queries, $tab, $filters, $query);
 
-        return view('binink.reports', [
+        return view('lajurin.reports', [
             'tab' => $tab,
             'filters' => $filters,
             'rows' => $query?->paginate(20)->withQueryString(),
@@ -72,7 +72,7 @@ class ReportController extends Controller
             } finally {
                 fclose($stream);
             }
-        }, "binink-{$tab}.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, "lajurin-{$tab}.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     private function filters(Request $request): array

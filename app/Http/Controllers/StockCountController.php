@@ -14,7 +14,7 @@ class StockCountController extends Controller
 {
     public function index()
     {
-        return view('binink.counts', [
+        return view('lajurin.counts', [
             'items' => Item::where('is_active', true)->orderBy('sku')->get(),
             'counts' => StockCount::with(['item', 'user', 'adjustment'])->latest('id')->paginate(20),
         ]);

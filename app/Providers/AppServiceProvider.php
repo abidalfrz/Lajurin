@@ -11,9 +11,12 @@ class AppServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        if ($this->app->environment('production') || str_starts_with((string) config('app.url'), 'https://')) {
+        $request = $this->app->make('request');
+        $isLocalProbe = in_array($request->getHost(), ['127.0.0.1', 'localhost'], true);
+
+        if (! $isLocalProbe && ($this->app->environment('production') || str_starts_with((string) config('app.url'), 'https://'))) {
             URL::forceScheme('https');
-            $this->app->make('request')->server->set('HTTPS', 'on');
+            $request->server->set('HTTPS', 'on');
         }
 
         Gate::define('manage', fn (User $user): bool => $user->role === 'admin');

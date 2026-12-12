@@ -13,6 +13,7 @@ class AppServiceProvider extends ServiceProvider
     {
         if ($this->app->environment('production') || str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
+            $this->app->make('request')->server->set('HTTPS', 'on');
         }
 
         Gate::define('manage', fn (User $user): bool => $user->role === 'admin');

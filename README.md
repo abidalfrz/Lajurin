@@ -6,7 +6,7 @@
 
 ### Team Members
 
-| No. | Name | Student ID (NRP) |
+| No. | Name | NRP |
 |---|---|---|
 | 1 | Muhammad Abid Baihaqi Al Faridzi | 5025241133 |
 | 2 | William Hans Chandra | 5025241138 |

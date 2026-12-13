@@ -211,6 +211,14 @@ php artisan lajurin:admin
 
 Untuk mencoba alur demo: buka kartu **Low Stock** di dasbor, pilih SKU `ATK-001` (*A4 Paper*), lalu lihat **Stock Card** (saldo awal demo 2 dari penerimaan 20 dan pengeluaran 18). Sebagai Admin, buka detail pengeluaran tersebut dan jalankan **Reverse Movement** untuk mengembalikan saldo menjadi 20.
 
+## Deployment Link
+
+[lajurin.munglabs.com/](https://lajurin.munglabs.com/)
+
+Email: Same as in the seeding section [Seeding](#seeding) 
+
+Password: test12345678
+
 ## Struktur proyek dan alur MVC
 
 ```text

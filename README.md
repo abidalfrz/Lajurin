@@ -1,85 +1,97 @@
 # Lajurin
 
-**Program Studi:** Teknik Informatika  
-**Mata Kuliah:** Pemrograman Berbasis Kerangka Kerja  
-**Kelas:** D
+**Department:** Informatics Engineering  
+**Course:** Framework-Based Programming  
+**Class:** D
 
-### Anggota kelompok
+### Team Members
 
-| No. | Nama | NRP |
+| No. | Name | NRP |
 |---|---|---|
 | 1 | Muhammad Abid Baihaqi Al Faridzi | 5025241133 |
 | 2 | William Hans Chandra | 5025241138 |
 | 3 | Yoseph Kevin Hendrata | 5025241146 |
 
-## Deskripsi
+## Description
 
-Lajurin merupakan aplikasi manajemen inventaris untuk satu gudang berbasis Laravel 13. Aplikasi ini mengelola master barang dan kategori, mencatat mutasi stok masuk/keluar secara transaksional, melakukan pembatalan (reversal) mutasi, mendukung pencatatan serta persetujuan stok opname, serta menyediakan kartu stok dan laporan yang dapat diekspor ke CSV. Bahasa awal antarmuka adalah Inggris, dengan pemilih bahasa **EN / ID** pada halaman masuk dan halaman internal.
+Lajurin is a single-warehouse inventory management web application built with **Laravel 13**. It manages item catalogs and categories, records transactional stock-in and stock-out movements with concurrency safety, supports auditable movement reversals and physical stock counts (*stock opname*), and provides per-item stock cards and CSV reports. The default UI language is English, with an **EN / ID** language switcher available on both the sign-in screen and internal pages.
 
-## Fitur dan hak akses
+## Live Demo
 
-Hak akses dikendalikan melalui Laravel Gate (`manage`, `move-stock`, dan `reports`) berdasarkan peran akun serta status aktif pengguna (`is_active`).
+- **Deployed URL:** [https://lajurin.munglabs.com](https://lajurin.munglabs.com/)
 
-| Peran | Akses dan tanggung jawab |
-|---|---|
-| Admin | Mengelola master barang (termasuk foto barang), kategori, dan akun pengguna; mencatat mutasi stok dan melakukan reversal; mencatat serta menyetujui stok opname; melihat dasbor, kartu stok, dan seluruh laporan beserta ekspor CSV. |
-| Warehouse Staff (Petugas Gudang) | Melihat dasbor, daftar barang, detail barang/kartu stok, dan kategori; mencatat mutasi stok masuk/keluar; serta mencatat hasil stok opname fisik untuk ditinjau admin. |
-| Manager (Manajer) | Melihat dasbor, daftar barang, detail barang/kartu stok, dan kategori; melihat detail mutasi; serta mengakses seluruh laporan (saldo stok, riwayat mutasi, kartu stok) dan mengunduh CSV. |
+You can sign in to the hosted demo using any of the role-based accounts below:
 
-### Rincian fitur
-
-- **Autentikasi dan manajemen sesi:** masuk menggunakan email dan kata sandi dengan pembatasan percobaan login (*rate limiting* 5 percobaan per menit per email dan IP). Middleware `EnsureUserIsActive` otomatis mengeluarkan pengguna yang akunnya dinonaktifkan.
-- **Dasbor gudang:** merangkum jumlah SKU aktif, barang habis (*out of stock*), barang menipis (*low stock*), mutasi hari ini, grafik aktivitas mutasi 7 hari terakhir, komposisi kesehatan stok, daftar mutasi terbaru, dan daftar barang yang perlu perhatian.
-- **Master barang dan foto:** pencarian berdasarkan SKU atau nama, filter kategori dan status stok (`healthy`, `low`, `out`, `archived`), serta paginasi. SKU otomatis dinormalisasi ke huruf besar dan unik. Admin dapat mengunggah foto barang (JPG, PNG, atau WebP hingga 2 MB) yang disimpan di penyimpanan privat.
-- **Kategori barang:** pengelolaan kategori dengan validasi nama unik. Kategori yang masih memiliki barang aktif tidak dapat dinonaktifkan, dan kategori yang masih memiliki barang tidak dapat dihapus.
-- **Mutasi stok dan reversal:** pencatatan penerimaan (`in`) dan pengeluaran (`out`) menggunakan penguncian baris database (`lockForUpdate`) serta UUID `request_id` agar idempoten. Saldo tidak dapat menjadi negatif dan satuan barang terkunci setelah memiliki riwayat mutasi. Admin dapat membatalkan mutasi `in`/`out` sekali saja melalui fitur *reversal* dengan alasan wajib.
-- **Stok opname (*stock counts*):** petugas atau admin mencatat stok fisik beserta alasan; sistem merekam *snapshot* stok sistem dan ID mutasi terakhir. Saat admin menyetujui, sistem memverifikasi tidak ada mutasi baru sejak pencatatan agar tidak terjadi penyesuaian usang (*stale*), lalu membuat mutasi `adjustment` bila terdapat selisih.
-- **Laporan dan ekspor CSV:** menyediakan tiga tab laporan — **Saldo Saat Ini**, **Mutasi Stok**, dan **Kartu Stok** (lengkap dengan saldo awal dan saldo akhir periode) — dengan ekspor *streaming* CSV yang mengamankan karakter awal formula spreadsheet.
-- **Pengelolaan pengguna:** admin dapat menambah akun baru (kata sandi minimal 12 karakter) serta mengubah peran atau status aktif pengguna. Sistem mencegah penonaktifan atau penurunan peran admin aktif terakhir.
-
-## Flow apps
-
-1. Admin masuk ke aplikasi, menyiapkan kategori barang, menambahkan master barang beserta stok minimum (dan foto bila ada), serta membuat akun untuk petugas gudang atau manajer.
-2. Petugas gudang atau admin membuka menu **Mutasi Stok** untuk mencatat penerimaan (`in`) atau pengeluaran (`out`) barang. Sistem mengunci baris barang, memverifikasi ketersediaan stok, mencatat `stock_before` dan `stock_after`, lalu memperbarui `current_stock`.
-3. Jika terjadi kesalahan pencatatan mutasi, admin membuka detail mutasi terkait dan menjalankan **Reverse Movement** dengan alasan wajib sehingga sistem menulis mutasi pembalik (`reversal`) dan mengembalikan saldo tanpa menghapus jejak audit.
-4. Secara berkala, petugas gudang atau admin membuka **Stok Opname** untuk memasukkan hasil hitung fisik. Sistem menyimpan *snapshot* stok sistem dan mutasi terakhir pada saat pencatatan.
-5. Admin meninjau daftar stok opname dan menekan **Approve**. Jika tidak ada mutasi baru yang menyela, sistem mencatat mutasi `adjustment` sebesar selisih stok fisik terhadap stok sistem.
-6. Admin atau manajer memantau kondisi stok melalui **Dashboard**, memeriksa riwayat per barang di **Kartu Stok**, serta membuka **Laporan** untuk memfilter data berdasarkan kategori, status, jenis mutasi, atau rentang tanggal dan mengunduh hasilnya sebagai CSV.
-
-## Tampilan aplikasi
-
-### Halaman autentikasi dan operasional gudang
-
-| Halaman | Route | Isi dan interaksi |
+| Role | Email | Password |
 |---|---|---|
-| Masuk | `/login` | Form login email & kata sandi, tombol tampilkan kata sandi, dan pemilih bahasa EN / ID. |
-| Dashboard | `/` | Ringkasan metrik gudang, grafik mutasi 7 hari, komposisi kesehatan stok, mutasi terbaru, dan daftar perhatian stok. |
-| Daftar barang | `/items` | Katalog barang dengan thumbnail foto, pencarian SKU/nama, filter kategori & status stok, serta paginasi. |
-| Detail barang & kartu stok | `/items/{item}` | Informasi detail barang, foto ukuran penuh, status stok, dan riwayat kartu stok barang tersebut. |
-| Tambah / ubah barang | `/items/create`, `/items/{item}/edit` | Formulir pengelolaan master barang, stok minimum, status aktif/arsip, dan unggah foto (khusus Admin). |
-| Mutasi stok | `/movements` | Formulir pencatatan stok masuk/keluar dengan pratinjau stok tersedia serta tabel riwayat mutasi. |
-| Detail mutasi | `/movements/{movement}` | Rincian transaksi mutasi, referensi, alasan, serta form **Reverse Movement** (khusus Admin). |
-| Stok opname | `/counts` | Pencatatan hitung fisik stok dan daftar riwayat opname beserta tombol persetujuan (khusus Admin). |
+| Admin | `admin@lajurin.example` | `test12345678` |
+| Warehouse Staff | `warehouse_staff@lajurin.example` | `test12345678` |
+| Manager | `manager@lajurin.example` | `test12345678` |
 
-### Panel administrasi dan laporan
+## Features & Access Control
 
-| Halaman | Route | Fungsi |
-|---|---|---|
-| Kategori | `/categories` | Daftar kategori beserta jumlah barang, serta tambah, ubah, nonaktifkan, atau hapus kategori (khusus Admin). |
-| Laporan | `/reports` | Tiga tab laporan (*Current Balances*, *Stock Movements*, *Stock Card*) dengan filter periode dan unduhan CSV (`/reports/csv`). |
-| Pengguna | `/users` | Daftar akun, pembuatan pengguna baru, serta pengaturan peran dan status aktif/nonaktif (khusus Admin). |
+Access control is enforced via Laravel Gates (`manage`, `move-stock`, and `reports`) based on each user's role and active status (`is_active`).
 
-## Struktur database
-
-Migrasi membuat tabel MySQL/InnoDB berikut (di samping tabel standar Laravel `cache` dan `jobs`). Kunci asing menggunakan `RESTRICT ON DELETE` untuk menjaga integritas riwayat transaksi, sedangkan indeks unik menjaga keunikan SKU, `request_id`, reversal, dan penyesuaian opname.
-
-| Tabel | Fungsi |
+| Role | Permissions & Responsibilities |
 |---|---|
-| `users` | Data akun, hash password, peran (`admin`, `warehouse_staff`, `manager`), dan status aktif (`is_active`). |
-| `categories` | Master kategori barang dengan nama unik dan status aktif. |
-| `items` | Master barang: `category_id`, `sku` unik, nama, satuan, `minimum_stock`, `current_stock`, `is_active`, dan `image_path`. |
-| `stock_movements` | Buku besar mutasi (`in`, `out`, `reversal`, `adjustment`), `delta_qty`, `stock_before`, `stock_after`, `posted_at` (presisi mikrodetik), `counterparty`, `reason`, `reference`, UUID `request_id` unik, dan `reversal_of_id` unik. |
-| `stock_counts` | Catatan stok opname: `system_stock`, `physical_stock`, `reason`, `snapshot_movement_id`, `approver_id`, `adjustment_id` unik, dan `approved_at`. |
+| Admin | Manages item master records (including item photos), categories, and user accounts; records stock movements and reversals; submits and approves stock counts; accesses the dashboard, stock cards, and all reports with CSV export. |
+| Warehouse Staff | Views the dashboard, item catalog, item details/stock cards, and categories; records stock-in/stock-out movements; submits physical stock counts for admin review. |
+| Manager | Views the dashboard, item catalog, item details/stock cards, categories, and movement details; accesses all reports (current balances, movement history, stock cards) and downloads CSV exports. |
+
+### Feature Details
+
+- **Authentication & session security:** Email/password login with rate limiting (5 attempts per minute per email and IP). The `EnsureUserIsActive` middleware automatically signs out deactivated accounts on their next request.
+- **Warehouse dashboard:** Summarizes active SKUs, out-of-stock items, low-stock items, movements recorded today, a 7-day movement activity bar chart, a stock-health ring breakdown, recent movements, and items needing attention.
+- **Item catalog & photos:** Search by SKU or name, filter by category and stock status (`healthy`, `low`, `out`, `archived`), and paginate results. SKUs are automatically uppercased and enforced unique. Admins can upload item photos (JPG, PNG, or WebP up to 2 MB) stored in private storage.
+- **Category management:** Manages item categories with unique names. Categories with active items cannot be deactivated, and categories linked to any items cannot be deleted.
+- **Stock movements & reversals:** Records receipts (`in`) and issues (`out`) using database row locking (`lockForUpdate`) and a unique UUID `request_id` for idempotency. Balances cannot go negative, and an item's unit is locked once it has movement history. Admins can reverse an `in`/`out` movement once with a mandatory reason.
+- **Physical stock counts:** Staff or admins submit physical counts with a reason while the system snapshots the current system stock and latest movement ID. On approval, the system verifies no newer movements occurred to prevent stale adjustments, then posts an `adjustment` movement if there is a variance.
+- **Reports & CSV export:** Provides three report tabs — **Current Balances**, **Stock Movements**, and **Stock Card** (with opening and closing balances for the selected period) — with streamed CSV downloads sanitized against spreadsheet formula injection.
+- **User management:** Admins can create accounts (minimum 12-character password) and update roles or active status. The system prevents demoting or deactivating the last active admin.
+
+## Application Flow
+
+1. An **Admin** signs in, sets up item categories, creates item records with minimum stock thresholds (and optional photos), and provisions accounts for warehouse staff or managers.
+2. **Warehouse Staff** or **Admin** opens **Stock Movements** to record stock-in (`in`) or stock-out (`out`) transactions. The service locks the item row, validates available stock, records `stock_before` and `stock_after`, and updates `current_stock`.
+3. If a recording error occurs, an **Admin** opens the movement detail page and executes **Reverse Movement** with a required reason, writing a compensating `reversal` entry while preserving the full audit trail.
+4. Periodically, **Warehouse Staff** or **Admin** opens **Stock Counts** to submit physical count results. The system stores a snapshot of the system stock and the latest movement ID at submission time.
+5. An **Admin** reviews pending stock counts and clicks **Approve**. Provided no intervening movements have been posted since the snapshot, the system records an `adjustment` movement for the difference.
+6. **Admin** or **Manager** monitors warehouse health from the **Dashboard**, inspects per-item ledgers on the **Stock Card**, and uses **Reports** to filter by category, status, movement type, or date range and export CSV files.
+
+## Application Views
+
+### Authentication & Warehouse Operations
+
+| Page | Route | Content & Interaction |
+|---|---|---|
+| Sign In | `/login` | Email and password form, password visibility toggle, and EN / ID language switcher. |
+| Dashboard | `/` | KPI summary cards, 7-day movement chart, stock-health ring, recent movements, and attention list. |
+| Items | `/items` | Item catalog with photo thumbnails, SKU/name search, category and status filters, and pagination. |
+| Item Detail & Stock Card | `/items/{item}` | Full item details, large item photo, stock status KPIs, and per-item stock card ledger. |
+| Create / Edit Item | `/items/create`, `/items/{item}/edit` | Item master form, minimum stock threshold, active/archived toggle, and photo upload (Admin only). |
+| Stock Movements | `/movements` | Stock-in/stock-out entry form with live available stock preview and recent movement ledger. |
+| Movement Detail | `/movements/{movement}` | Transaction details, counterparty, reference, reason, and **Reverse Movement** form (Admin only). |
+| Stock Counts | `/counts` | Physical count submission form and history table with approval controls (Admin only). |
+
+### Administration & Reporting
+
+| Page | Route | Purpose |
+|---|---|---|
+| Categories | `/categories` | Category list with item counts, plus create, update, deactivate, and delete actions (Admin only). |
+| Reports | `/reports` | Three report tabs (*Current Balances*, *Stock Movements*, *Stock Card*) with filters and CSV download (`/reports/csv`). |
+| Users | `/users` | Account directory, user creation, and role/active-status management (Admin only). |
+
+## Database Schema
+
+Migrations create the following MySQL/InnoDB tables (alongside Laravel's standard `cache` and `jobs` tables). Foreign keys use `RESTRICT ON DELETE` to preserve ledger integrity, while unique indexes enforce unique SKUs, `request_id` idempotency, single reversals, and one-to-one stock count adjustments.
+
+| Table | Purpose |
+|---|---|
+| `users` | Account credentials, hashed passwords, role (`admin`, `warehouse_staff`, `manager`), and `is_active` flag. |
+| `categories` | Item categories with unique names and active status. |
+| `items` | Item master records: `category_id`, unique `sku`, name, unit, `minimum_stock`, `current_stock`, `is_active`, and `image_path`. |
+| `stock_movements` | Immutable ledger (`in`, `out`, `reversal`, `adjustment`), `delta_qty`, `stock_before`, `stock_after`, `posted_at` (microsecond precision), `counterparty`, `reason`, `reference`, unique UUID `request_id`, and unique `reversal_of_id`. |
+| `stock_counts` | Stock count records: `system_stock`, `physical_stock`, `reason`, `snapshot_movement_id`, `approver_id`, unique `adjustment_id`, and `approved_at`. |
 
 ```mermaid
 erDiagram
@@ -96,13 +108,13 @@ erDiagram
 
 ## Tech Stack
 
-- **PHP 8.3 atau lebih baru** dengan ekstensi `pdo_mysql` dan `intl` (serta `pdo_sqlite` untuk suite pengujian umum).
-- **Laravel 13** sebagai framework aplikasi, **Composer** untuk manajemen dependensi PHP, **PHPUnit 12.5** untuk pengujian, dan **Laravel Pint** untuk standar gaya kode.
-- **MySQL 8.4 (InnoDB)** untuk penyimpanan data dan penguncian transaksi produksi; SQLite in-memory untuk pengujian fitur otomatis.
-- **Blade, CSS statis (`public/lajurin.css`), dan JavaScript statis (`public/lajurin.js`)** tanpa proses build Node/Vite. Font **IBM Plex Sans** disimpan lokal di `public/fonts/`.
-- Izin tulis pada direktori `storage/` (termasuk `storage/app/private/item-photos`) dan `bootstrap/cache/`.
+- **PHP 8.3+** with `pdo_mysql` and `intl` extensions (plus `pdo_sqlite` for the default test suite).
+- **Laravel 13** application framework, **Composer** dependency manager, **PHPUnit 12.5** for testing, and **Laravel Pint** for code style enforcement.
+- **MySQL 8.4 (InnoDB)** for transactional storage and row-level locking in production; in-memory SQLite for automated feature tests.
+- **Blade, static CSS (`public/lajurin.css`), static JS (`public/lajurin.js`), and local Hotwire Turbo Drive (`public/vendor/turbo.es2017-umd.js`)** — zero Node/Vite build step. The **IBM Plex Sans** font is self-hosted in `public/fonts/`.
+- Write permissions required on `storage/` (including `storage/app/private/item-photos`) and `bootstrap/cache/`.
 
-Periksa perangkat lunak yang tersedia:
+Verify installed tools:
 
 ```bash
 php -v
@@ -111,13 +123,13 @@ composer --version
 mysql --version
 ```
 
-## How to Run
+## Getting Started (Local Setup)
 
-Langkah berikut dijalankan dari terminal Ubuntu WSL menggunakan MySQL lokal (atau MySQL XAMPP di Windows) dan server pengembangan Laravel.
+The steps below use an Ubuntu WSL terminal with local MySQL (or Windows XAMPP MySQL) and Laravel's built-in development server.
 
-### 1. Persiapan proyek
+### 1. Project setup
 
-Dari direktori proyek yang berisi `artisan`, pasang dependensi PHP dan siapkan file lingkungan:
+From the project directory containing `artisan`, install PHP dependencies and create your environment file:
 
 ```bash
 composer install
@@ -125,11 +137,11 @@ cp -n .env.example .env
 php artisan key:generate
 ```
 
-Perintah `cp -n` tidak menimpa `.env` yang sudah ada. File `.env` menyimpan konfigurasi dan kredensial lokal; jangan memasukkannya ke repositori.
+`cp -n` preserves any existing `.env` file. Never commit `.env` to version control.
 
-### 2. Siapkan MySQL
+### 2. Prepare MySQL
 
-#### Opsi A (MySQL di Ubuntu WSL)
+#### Option A — MySQL on Ubuntu WSL
 
 ```bash
 sudo apt update
@@ -139,30 +151,30 @@ sudo service mysql status
 sudo mysql
 ```
 
-Di prompt `mysql>`, buat database dan pengguna khusus Lajurin (ganti `GANTI_PASSWORD_INI` dengan kata sandi pilihan Anda):
+At the `mysql>` prompt, create a dedicated database and user (replace `CHANGE_THIS_PASSWORD` with your chosen password):
 
 ```sql
 CREATE DATABASE lajurin
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-CREATE USER 'lajurin'@'127.0.0.1' IDENTIFIED BY 'GANTI_PASSWORD_INI';
+CREATE USER 'lajurin'@'127.0.0.1' IDENTIFIED BY 'CHANGE_THIS_PASSWORD';
 GRANT ALL PRIVILEGES ON lajurin.* TO 'lajurin'@'127.0.0.1';
 EXIT;
 ```
 
-Uji koneksi dari terminal Ubuntu:
+Test the connection from Ubuntu:
 
 ```bash
 mysql -h 127.0.0.1 -P 3306 -u lajurin -p lajurin -e "SELECT DATABASE(), VERSION();"
 ```
 
-#### Opsi B (Database XAMPP di Windows)
+#### Option B — XAMPP MySQL on Windows
 
-Nyalakan layanan **MySQL** di XAMPP, lalu buat database `lajurin` dan pengguna khusus di phpMyAdmin. Gunakan `127.0.0.1` sebagai `DB_HOST` pada mode jaringan WSL *mirrored*, atau alamat host Windows dari `ip route show default` pada mode NAT (pastikan akun MySQL mengizinkan koneksi dari WSL).
+Start the **MySQL** service in XAMPP, then create the `lajurin` database and user in phpMyAdmin. Use `127.0.0.1` as `DB_HOST` when WSL networking is in *mirrored* mode, or the Windows host IP from `ip route show default` in NAT mode (ensure the MySQL user allows connections from WSL).
 
-### 3. Konfigurasi aplikasi
+### 3. Configure environment
 
-Edit `.env` dan sesuaikan pengaturan database serta URL aplikasi (ganti port bila menjalankan di port selain `8000`, misalnya `8010`):
+Edit `.env` to match your database credentials and local server URL:
 
 ```dotenv
 APP_NAME=Lajurin
@@ -173,10 +185,10 @@ DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=lajurin
 DB_USERNAME=lajurin
-DB_PASSWORD="GANTI_PASSWORD_INI"
+DB_PASSWORD="CHANGE_THIS_PASSWORD"
 ```
 
-### 4. Migrasi, seed, dan jalankan
+### 4. Migrate, seed, and run
 
 ```bash
 php artisan config:clear
@@ -185,162 +197,169 @@ php artisan db:seed
 php artisan serve --host=127.0.0.1 --port=8010
 ```
 
-Biarkan terminal server tetap berjalan dan buka **http://127.0.0.1:8010/login** di browser. Tekan `Ctrl+C` di terminal untuk menghentikan server.
+Keep the server terminal running and open **http://127.0.0.1:8010/login** in your browser. Press `Ctrl+C` to stop the server.
 
 ## Seeding
 
-`DemoSeeder` hanya berjalan pada lingkungan `local` atau `testing` dan bersifat idempoten (dapat dijalankan ulang tanpa menimpa akun, kata sandi, barang, maupun mutasi yang sudah ada). Seeder menyiapkan **3 akun**, **3 kategori** (*Office supplies*, *IT accessories*, *Warehouse supplies*), **6 barang** (`ATK-001`, `ATK-002`, `IT-001`, `IT-002`, `WH-001`, `WH-002`), dan **12 contoh mutasi** awal (penerimaan dan pengeluaran).
+`DemoSeeder` only runs in `local` or `testing` environments and is idempotent (re-running it preserves existing accounts, passwords, items, and movements). It seeds **3 accounts**, **3 categories** (*Office supplies*, *IT accessories*, *Warehouse supplies*), **6 items** (`ATK-001`, `ATK-002`, `IT-001`, `IT-002`, `WH-001`, `WH-002`), and **12 initial movements** (receipts and issues).
 
-| Peran | Email demo |
+| Role | Demo Email |
 |---|---|
 | Admin | `admin@lajurin.example` |
 | Warehouse Staff | `warehouse_staff@lajurin.example` |
 | Manager | `manager@lajurin.example` |
 
-Secara default, `DemoSeeder` membuat kata sandi acak dan menampilkannya di terminal saat akun baru dibuat. Anda juga dapat menetapkan kata sandi khusus (12–72 karakter) melalui variabel lingkungan `LAJURIN_DEMO_PASSWORD`:
+By default, `DemoSeeder` generates a random password and prints it in the terminal when creating new accounts. You can set a custom password (12–72 characters) via `LAJURIN_DEMO_PASSWORD`:
 
 ```bash
-LAJURIN_DEMO_PASSWORD="kata-sandi-demo-minimal-12-karakter" php artisan db:seed
+LAJURIN_DEMO_PASSWORD="your-demo-password-min-12-chars" php artisan db:seed
 ```
 
-Untuk menyiapkan database kosong tanpa data demo, buat akun administrator secara interaktif menggunakan perintah:
+For a clean database without demo records, create an administrator account interactively:
 
 ```bash
 php artisan lajurin:admin
 ```
 
-Untuk mencoba alur demo: buka kartu **Low Stock** di dasbor, pilih SKU `ATK-001` (*A4 Paper*), lalu lihat **Stock Card** (saldo awal demo 2 dari penerimaan 20 dan pengeluaran 18). Sebagai Admin, buka detail pengeluaran tersebut dan jalankan **Reverse Movement** untuk mengembalikan saldo menjadi 20.
-
-## Struktur proyek dan alur MVC
+## Project Structure & MVC Flow
 
 ```text
 InventoryKu/
 ├── app/
 │   ├── Http/
-│   │   ├── Controllers/         # pengendali permintaan (Dashboard, Item, Category, Movement, StockCount, Report, User, Session, Locale)
-│   │   └── Middleware/          # EnsureUserIsActive dan SetLocale
+│   │   ├── Controllers/         # HTTP controllers (Dashboard, Item, Category, Movement, StockCount, Report, User, Session, Locale)
+│   │   └── Middleware/          # EnsureUserIsActive and SetLocale
 │   ├── Models/                  # User, Category, Item, StockMovement, StockCount
-│   ├── Providers/               # definisi Gate RBAC (manage, move-stock, reports)
-│   ├── Queries/                 # InventoryQueries (filter barang, mutasi, tren 7 hari, saldo awal)
-│   └── Services/                # StockMovementService (transaksi ledger, lockForUpdate, idempotensi)
-├── bootstrap/                   # inisialisasi aplikasi & registrasi middleware web
-├── config/                      # konfigurasi Laravel & peta foto demo (item-photos.php)
+│   ├── Providers/               # RBAC Gate definitions (manage, move-stock, reports)
+│   ├── Queries/                 # InventoryQueries (item/movement filters, 7-day trend, opening stock)
+│   └── Services/                # StockMovementService (ledger transactions, lockForUpdate, idempotency)
+├── bootstrap/                   # Application bootstrap and web middleware registration
+├── config/                      # Laravel configuration and demo photo map (item-photos.php)
 ├── database/
-│   ├── migrations/              # skema tabel users, categories, items, stock_movements, stock_counts
-│   └── seeders/                 # DatabaseSeeder dan DemoSeeder
-├── lang/                        # terjemahan antarmuka & validasi (en dan id)
-├── public/                      # document root, lajurin.css, lajurin.js, logo SVG, font lokal
-├── resources/views/             # tampilan Blade (lajurin/, components/, errors/)
-├── routes/                      # web.php (rute HTTP) dan console.php (perintah lajurin:admin)
-├── screenshots/                 # dokumentasi tangkapan layar aplikasi
-├── storage/                     # log, cache, dan foto unggahan privat (storage/app/private/item-photos)
-├── tests/                       # Feature tests dan Integration concurrency test (MySQL InnoDB)
-├── composer.json                # dependensi PHP dan skrip pengujian
-└── artisan                      # CLI Laravel
+│   ├── migrations/              # Schema for users, categories, items, stock_movements, stock_counts
+│   └── seeders/                 # DatabaseSeeder and DemoSeeder
+├── lang/                        # UI and validation translations (en and id)
+├── public/                      # Document root, lajurin.css, lajurin.js, vendor/turbo.es2017-umd.js, SVG mark, local fonts
+├── resources/views/             # Blade templates (lajurin/, components/, errors/)
+├── routes/                      # web.php (HTTP routes) and console.php (lajurin:admin command)
+├── storage/                     # Logs, framework cache, and private uploaded photos (storage/app/private/item-photos)
+├── submission/                  # Course submission artifacts and application screenshots
+├── tests/                       # Feature tests and MySQL InnoDB concurrency integration test
+├── composer.json                # PHP dependencies and test scripts
+└── artisan                      # Laravel CLI
 ```
 
-Route di `routes/web.php` mengarahkan permintaan ke controller setelah melewati middleware autentikasi, status aktif, locale, dan Gate peran. Controller mendelegasikan operasi baca kompleks ke `InventoryQueries` dan operasi penulisan stok ke `StockMovementService` agar seluruh perubahan saldo berjalan dalam transaksi database yang aman terhadap konkurensi. Hasilnya dirender langsung oleh view Blade dengan gaya dari `public/lajurin.css`.
+Routes in `routes/web.php` dispatch incoming requests to controllers after running authentication, active-user, locale, and Gate authorization middleware. Controllers delegate read-heavy queries to `InventoryQueries` and all balance-changing writes to `StockMovementService` inside database transactions. Responses are rendered via Blade views styled with `public/lajurin.css` and enhanced with local Hotwire Turbo Drive for smooth page transitions.
 
-## Penyimpanan, keamanan, dan batasan
+## Storage, Security & Production Deployment
 
-- **Autentikasi & RBAC:** kata sandi di-hash, seluruh form dilindungi token CSRF, percobaan login dibatasi maksimal 5 kali per menit, dan akun nonaktif otomatis dikeluarkan. Admin aktif terakhir tidak dapat diturunkan perannya maupun dinonaktifkan.
-- **Integritas buku besar stok:** `current_stock` dilarang diubah langsung lewat form barang (`prohibited`); seluruh perubahan stok wajib melalui `StockMovementService` di dalam transaksi `DB::transaction` dengan `lockForUpdate()`. Setiap mutasi membawa UUID `request_id` unik untuk mencegah duplikasi saat permintaan dikirim ulang.
-- **Perlindungan stok opname & ekspor CSV:** persetujuan opname menolak penyesuaian bila terjadi mutasi baru setelah *snapshot* dibuat. Ekspor CSV melakukan sanitasi terhadap karakter awal formula (`=`, `+`, `-`, `@`, tab, newline) untuk mencegah *CSV formula injection*.
-- **Foto barang privat:** foto unggahan (JPG, PNG, WebP maksimal 2 MB) disimpan di `storage/app/private/item-photos` dan disajikan melalui endpoint terautentikasi `/items/{item}/photo` dengan header `Cache-Control: private, no-cache` dan `X-Content-Type-Options: nosniff`. Sertakan direktori ini pada penyimpanan persisten dan cadangan data saat deployment.
-- **Deployment produksi:** arahkan *document root* ke `public/`, aktifkan HTTPS, set `APP_DEBUG=false`, `APP_URL` sesuai domain publik, dan `SESSION_SECURE_COOKIE=true`. Target database produksi adalah MySQL 8.4 InnoDB.
+- **Authentication & RBAC:** Passwords are hashed, all forms are CSRF-protected, login attempts are rate-limited to 5 per minute, and deactivated users are signed out automatically. The last active admin cannot be demoted or deactivated.
+- **Stock ledger integrity:** `current_stock` is prohibited from direct form edits; every stock change must go through `StockMovementService` inside `DB::transaction` with `lockForUpdate()`. Each movement requires a unique UUID `request_id` to prevent duplicate writes on retries.
+- **Stock count & CSV safeguards:** Approving a stock count fails if any newer movement occurred after the snapshot was taken. CSV exports neutralize leading spreadsheet formula characters (`=`, `+`, `-`, `@`, tab, carriage return, newline) to prevent CSV formula injection.
+- **Private item photos:** Uploaded photos (JPG, PNG, WebP up to 2 MB) are stored in `storage/app/private/item-photos` and served via the authenticated `/items/{item}/photo` endpoint with `Cache-Control: private, no-cache` and `X-Content-Type-Options: nosniff`. Include this directory in persistent volumes and backups.
+- **Production deployment checklist:**
+  - Point the web server document root to `public/` and serve exclusively over **HTTPS**.
+  - Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` to your public HTTPS domain, and `SESSION_SECURE_COOKIE=true`.
+  - Use **MySQL 8.4 (InnoDB)** with **PHP OPcache** enabled on the host.
+  - Install production dependencies and warm Laravel caches during release:
+    ```bash
+    composer install --no-dev --optimize-autoloader
+    php artisan migrate --force
+    php artisan optimize
+    ```
+  - After changing `.env` or deploying updates, refresh caches with `php artisan optimize:clear && php artisan optimize`.
 
-### Kredit foto demo
+### Demo Photo Credits
 
-Foto ilustrasi demo dimuat dari Wikimedia Commons melalui browser (dan menampilkan ikon barang cadangan saat offline atau gagal dimuat):
+Demo item illustrations are loaded from Wikimedia Commons in the browser (falling back to an item icon when offline or unavailable):
 
-| SKU | Foto | Kredit dan lisensi |
+| SKU | Photo | Credit & License |
 |---|---|---|
-| `ATK-001` | [Kertas A4](https://commons.wikimedia.org/wiki/File:80_GSM_A4_PAPER.jpg) | Nitol Paper, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `ATK-002` | [Pulpen hitam](https://commons.wikimedia.org/wiki/File:Black_pen.jpg) | Petsamu19, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `IT-001` | [Kabel USB-C](https://commons.wikimedia.org/wiki/File:USB_Type_C.jpg) | FarGah1, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `IT-002` | [Mouse nirkabel](https://commons.wikimedia.org/wiki/File:Microsoft-wireless-mouse.jpg) | Evan-Amos, domain publik |
-| `WH-001` | [Lakban kemasan](https://commons.wikimedia.org/wiki/File:Box_Sealing_Tape_Large_Roll.jpg) | Imsquare22, domain publik |
-| `WH-002` | [Kardus pengiriman](https://commons.wikimedia.org/wiki/File:Cardbord_box_001.jpg) | Renmontom, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `ATK-001` | [A4 Paper](https://commons.wikimedia.org/wiki/File:80_GSM_A4_PAPER.jpg) | Nitol Paper, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `ATK-002` | [Black Ballpoint Pen](https://commons.wikimedia.org/wiki/File:Black_pen.jpg) | Petsamu19, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `IT-001` | [USB-C Cable](https://commons.wikimedia.org/wiki/File:USB_Type_C.jpg) | FarGah1, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `IT-002` | [Wireless Mouse](https://commons.wikimedia.org/wiki/File:Microsoft-wireless-mouse.jpg) | Evan-Amos, Public Domain |
+| `WH-001` | [Packing Tape](https://commons.wikimedia.org/wiki/File:Box_Sealing_Tape_Large_Roll.jpg) | Imsquare22, Public Domain |
+| `WH-002` | [Shipping Box](https://commons.wikimedia.org/wiki/File:Cardbord_box_001.jpg) | Renmontom, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-## Pengujian
+## Testing
 
-Suite pengujian umum menggunakan SQLite di memori untuk memeriksa alur HTTP, validasi, RBAC, foto barang, seeder, dan integritas data:
+The default test suite runs against in-memory SQLite to verify HTTP flows, validation, RBAC, photo uploads, seeders, and ledger integrity:
 
 ```bash
 composer test
 vendor/bin/pint --test
 ```
 
-Untuk menguji konkurensi transaksi paralel secara nyata pada MySQL InnoDB (`tests/Integration/MySqlStockConcurrencyTest.php`), siapkan database MySQL **terpisah** dengan nama berakhiran `_test` (misalnya `lajurin_test`), jalankan migrasi, lalu jalankan suite `Integration`:
+To verify real parallel transaction locking against MySQL InnoDB (`tests/Integration/MySqlStockConcurrencyTest.php`), create a **separate** MySQL database ending in `_test` (e.g., `lajurin_test`), run migrations, and execute the `Integration` suite:
 
 ```bash
 DB_DATABASE=lajurin_test php artisan migrate
 LAJURIN_MYSQL_TEST_DATABASE=lajurin_test composer test -- --testsuite Integration
 ```
 
-Suite integrasi membaca variabel `LAJURIN_MYSQL_TEST_HOST`, `LAJURIN_MYSQL_TEST_PORT`, `LAJURIN_MYSQL_TEST_USERNAME`, dan `LAJURIN_MYSQL_TEST_PASSWORD` jika berbeda dari default `127.0.0.1:3306` dan pengguna `lajurin`. Skenario konkurensi memastikan dua pengeluaran paralel masing-masing 8 dari saldo 10 menghasilkan tepat satu transaksi berhasil, satu ditolak, saldo akhir 2, dan pengiriman ulang permintaan yang berhasil tidak menulis mutasi kedua.
+The integration suite reads `LAJURIN_MYSQL_TEST_HOST`, `LAJURIN_MYSQL_TEST_PORT`, `LAJURIN_MYSQL_TEST_USERNAME`, and `LAJURIN_MYSQL_TEST_PASSWORD` when overriding the defaults (`127.0.0.1:3306`, user `lajurin`). It asserts that two concurrent stock-outs of `8` from a balance of `10` result in exactly one success, one rejection, a final balance of `2`, and no duplicate write when the successful request is replayed.
 
-### Daftar penerimaan MVP
+### MVP Acceptance Checklist
 
-- Pengujian responsivitas pada lebar 320 px, 768 px, dan 1280 px (Login, Barang, Mutasi) serta navigasi penuh menggunakan keyboard.
-- Pengeluaran melebihi stok menampilkan pesan kesalahan pada kolom jumlah dengan nilai input tetap dipertahankan; referensi di **Kartu Stok** cocok dengan detail mutasi dan ekspor CSV pada periode yang sama.
-- Pengujian performa staging menargetkan persentil ke-95 di bawah 2 detik untuk daftar barang dan laporan mutasi berpaginasi pada 5.000 SKU dan 50.000 mutasi.
+- Responsive layout verified at 320 px, 768 px, and 1280 px viewports (Sign In, Items, Stock Movements) with full keyboard navigation.
+- Issuing more than available stock displays a field-level error on quantity while preserving user input; references on the **Stock Card** match movement details and CSV exports for the same period.
+- Staging performance targets p95 latency under 2 seconds for paginated item lists and movement reports with 5,000 SKUs and 50,000 movements.
 
-## Dokumentasi
+## Screenshots
 
-**Halaman masuk**
+**Sign In**
 
-![Halaman masuk Lajurin dengan pemilih bahasa EN dan ID](submission/03_DOKUMENTASI/screenshots/01-login.png)
+![Lajurin sign-in page with EN and ID language switcher](submission/03_DOKUMENTASI/screenshots/01-login.png)
 
-**Dashboard gudang**
+**Warehouse Dashboard**
 
-![Dashboard Lajurin dengan ringkasan SKU, grafik mutasi 7 hari, kesehatan stok, dan daftar perhatian](submission/03_DOKUMENTASI/screenshots/02-dashboard.png)
+![Lajurin dashboard showing SKU metrics, 7-day movement activity, stock health, and items needing attention](submission/03_DOKUMENTASI/screenshots/02-dashboard.png)
 
-**Daftar barang**
+**Item Catalog**
 
-![Katalog barang lengkap dengan thumbnail foto, kategori, stok, dan status](submission/03_DOKUMENTASI/screenshots/03-daftar-barang.png)
+![Item catalog with photo thumbnails, categories, stock levels, and status badges](submission/03_DOKUMENTASI/screenshots/03-daftar-barang.png)
 
-**Filter stok menipis**
+**Low Stock Filter**
 
-![Daftar barang yang difilter berdasarkan status Low Stock](submission/03_DOKUMENTASI/screenshots/04-filter-stok-menipis.png)
+![Item catalog filtered by Low Stock status](submission/03_DOKUMENTASI/screenshots/04-filter-stok-menipis.png)
 
-**Detail barang dan kartu stok**
+**Item Detail & Stock Card**
 
-![Detail SKU ATK-001 beserta foto barang, KPI berikon, level stok terhadap minimum, dan riwayat kartu stok](submission/03_DOKUMENTASI/screenshots/05-detail-barang-kartu-stok.png)
+![SKU ATK-001 detail page with item photo, stock KPIs, and stock card ledger](submission/03_DOKUMENTASI/screenshots/05-detail-barang-kartu-stok.png)
 
-**Form tambah barang**
+**Add Item Form**
 
-![Formulir penambahan barang baru beserta unggah foto barang](submission/03_DOKUMENTASI/screenshots/06-tambah-barang.png)
+![Form for creating a new item with photo upload](submission/03_DOKUMENTASI/screenshots/06-tambah-barang.png)
 
-**Pengelolaan kategori**
+**Category Management**
 
-![Halaman pengelolaan kategori barang oleh admin](submission/03_DOKUMENTASI/screenshots/07-kategori.png)
+![Admin category management page](submission/03_DOKUMENTASI/screenshots/07-kategori.png)
 
-**Mutasi stok**
+**Stock Movements**
 
-![Halaman mutasi stok dua kolom dengan toggle masuk/keluar, pratinjau dampak saldo langsung, dan riwayat mutasi terbaru](submission/03_DOKUMENTASI/screenshots/08-mutasi-stok.png)
+![Two-column stock movements page with stock-in/out toggle, live balance preview, and recent ledger](submission/03_DOKUMENTASI/screenshots/08-mutasi-stok.png)
 
-**Detail mutasi dan reversal**
+**Movement Detail & Reversal**
 
-![Detail transaksi mutasi stok lengkap dengan formulir Reverse Movement](submission/03_DOKUMENTASI/screenshots/09-detail-mutasi.png)
+![Stock movement detail page with the Reverse Movement form](submission/03_DOKUMENTASI/screenshots/09-detail-mutasi.png)
 
-**Stok opname**
+**Stock Counts**
 
-![Halaman pencatatan hitung fisik stok opname dan daftar persetujuan](submission/03_DOKUMENTASI/screenshots/10-stok-opname.png)
+![Physical stock count submission and admin approval list](submission/03_DOKUMENTASI/screenshots/10-stok-opname.png)
 
-**Laporan saldo stok**
+**Current Balances Report**
 
-![Laporan saldo stok saat ini dengan filter kategori, status, dan tombol unduh CSV](submission/03_DOKUMENTASI/screenshots/11-laporan-saldo.png)
+![Current stock balances report with category/status filters and CSV download button](submission/03_DOKUMENTASI/screenshots/11-laporan-saldo.png)
 
-**Laporan kartu stok**
+**Stock Card Report**
 
-![Laporan kartu stok per barang yang menampilkan saldo awal, riwayat mutasi, dan saldo akhir](submission/03_DOKUMENTASI/screenshots/12-laporan-kartu-stok.png)
+![Per-item stock card report showing opening balance, movement history, and closing balance](submission/03_DOKUMENTASI/screenshots/12-laporan-kartu-stok.png)
 
-**Pengelolaan pengguna**
+**User Management**
 
-![Halaman manajemen akun pengguna, peran, dan status aktif oleh admin](submission/03_DOKUMENTASI/screenshots/13-pengguna.png)
+![Admin user management page for roles and active status](submission/03_DOKUMENTASI/screenshots/13-pengguna.png)
 
-**Dashboard pada layar ponsel**
+**Mobile Dashboard**
 
-![Tampilan responsif dashboard Lajurin pada viewport ponsel](submission/03_DOKUMENTASI/screenshots/14-dashboard-ponsel.png)
-
+![Responsive Lajurin dashboard on a mobile viewport](submission/03_DOKUMENTASI/screenshots/14-dashboard-ponsel.png)

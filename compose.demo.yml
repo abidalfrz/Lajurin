@@ -1,0 +1,102 @@
+# Isolated demo stack. No host ports are published: the only way in is the tunnel.
+#   docker compose -f compose.demo.yml --profile tunnel up -d
+# Remove everything, including demo data:
+#   docker compose -f compose.demo.yml --profile tunnel down -v
+name: lajurin-demo
+
+x-defaults: &defaults
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  app:
+    <<: *defaults
+    image: lajurin-demo:${IMAGE_TAG:?set IMAGE_TAG}
+    build: .
+    environment:
+      APP_NAME: Lajurin
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:?set APP_KEY}
+      APP_URL: ${APP_URL:?set APP_URL}
+      INVENTORY_TIMEZONE: Asia/Jakarta
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: warning
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_DATABASE: lajurin
+      DB_USERNAME: lajurin
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      SESSION_DRIVER: database
+      SESSION_SECURE_COOKIE: "true"
+      CACHE_STORE: database
+      FILESYSTEM_DISK: local
+      RUN_MIGRATIONS: "true"
+    volumes:
+      - photos:/var/www/html/storage/app/private
+    networks: [edge, data]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:10000/up"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+
+  db:
+    <<: *defaults
+    image: mysql:8.4
+    command: ["--innodb-buffer-pool-size=128M", "--performance-schema=OFF"]
+    environment:
+      MYSQL_DATABASE: lajurin
+      MYSQL_USER: lajurin
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - mysql:/var/lib/mysql
+    networks: [data]
+    healthcheck:
+      # TCP, not the socket: the temporary first-boot server only listens on the socket.
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 300
+
+  tunnel:
+    <<: *defaults
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:2026.12.0
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    networks: [edge]
+    depends_on:
+      app:
+        condition: service_healthy
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+
+networks:
+  edge:
+  data:
+    internal: true
+
+volumes:
+  mysql:
+  photos:

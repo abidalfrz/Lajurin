@@ -310,56 +310,56 @@ The integration suite reads `LAJURIN_MYSQL_TEST_HOST`, `LAJURIN_MYSQL_TEST_PORT`
 
 **Sign In**
 
-![Lajurin sign-in page with EN and ID language switcher](submission/03_DOKUMENTASI/screenshots/01-login.png)
+![Lajurin sign-in page with EN and ID language switcher](03_DOKUMENTASI/screenshots/01-login.png)
 
 **Warehouse Dashboard**
 
-![Lajurin dashboard showing SKU metrics, 7-day movement activity, stock health, and items needing attention](submission/03_DOKUMENTASI/screenshots/02-dashboard.png)
+![Lajurin dashboard showing SKU metrics, 7-day movement activity, stock health, and items needing attention](03_DOKUMENTASI/screenshots/02-dashboard.png)
 
 **Item Catalog**
 
-![Item catalog with photo thumbnails, categories, stock levels, and status badges](submission/03_DOKUMENTASI/screenshots/03-daftar-barang.png)
+![Item catalog with photo thumbnails, categories, stock levels, and status badges](03_DOKUMENTASI/screenshots/03-daftar-barang.png)
 
 **Low Stock Filter**
 
-![Item catalog filtered by Low Stock status](submission/03_DOKUMENTASI/screenshots/04-filter-stok-menipis.png)
+![Item catalog filtered by Low Stock status](03_DOKUMENTASI/screenshots/04-filter-stok-menipis.png)
 
 **Item Detail & Stock Card**
 
-![SKU ATK-001 detail page with item photo, stock KPIs, and stock card ledger](submission/03_DOKUMENTASI/screenshots/05-detail-barang-kartu-stok.png)
+![SKU ATK-001 detail page with item photo, stock KPIs, and stock card ledger](03_DOKUMENTASI/screenshots/05-detail-barang-kartu-stok.png)
 
 **Add Item Form**
 
-![Form for creating a new item with photo upload](submission/03_DOKUMENTASI/screenshots/06-tambah-barang.png)
+![Form for creating a new item with photo upload](03_DOKUMENTASI/screenshots/06-tambah-barang.png)
 
 **Category Management**
 
-![Admin category management page](submission/03_DOKUMENTASI/screenshots/07-kategori.png)
+![Admin category management page](03_DOKUMENTASI/screenshots/07-kategori.png)
 
 **Stock Movements**
 
-![Two-column stock movements page with stock-in/out toggle, live balance preview, and recent ledger](submission/03_DOKUMENTASI/screenshots/08-mutasi-stok.png)
+![Two-column stock movements page with stock-in/out toggle, live balance preview, and recent ledger](03_DOKUMENTASI/screenshots/08-mutasi-stok.png)
 
 **Movement Detail & Reversal**
 
-![Stock movement detail page with the Reverse Movement form](submission/03_DOKUMENTASI/screenshots/09-detail-mutasi.png)
+![Stock movement detail page with the Reverse Movement form](03_DOKUMENTASI/screenshots/09-detail-mutasi.png)
 
 **Stock Counts**
 
-![Physical stock count submission and admin approval list](submission/03_DOKUMENTASI/screenshots/10-stok-opname.png)
+![Physical stock count submission and admin approval list](03_DOKUMENTASI/screenshots/10-stok-opname.png)
 
 **Current Balances Report**
 
-![Current stock balances report with category/status filters and CSV download button](submission/03_DOKUMENTASI/screenshots/11-laporan-saldo.png)
+![Current stock balances report with category/status filters and CSV download button](03_DOKUMENTASI/screenshots/11-laporan-saldo.png)
 
 **Stock Card Report**
 
-![Per-item stock card report showing opening balance, movement history, and closing balance](submission/03_DOKUMENTASI/screenshots/12-laporan-kartu-stok.png)
+![Per-item stock card report showing opening balance, movement history, and closing balance](03_DOKUMENTASI/screenshots/12-laporan-kartu-stok.png)
 
 **User Management**
 
-![Admin user management page for roles and active status](submission/03_DOKUMENTASI/screenshots/13-pengguna.png)
+![Admin user management page for roles and active status](03_DOKUMENTASI/screenshots/13-pengguna.png)
 
 **Mobile Dashboard**
 
-![Responsive Lajurin dashboard on a mobile viewport](submission/03_DOKUMENTASI/screenshots/14-dashboard-ponsel.png)
+![Responsive Lajurin dashboard on a mobile viewport](03_DOKUMENTASI/screenshots/14-dashboard-ponsel.png)
